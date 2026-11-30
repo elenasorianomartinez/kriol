@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "videos": [
     {
       "id": "v00",
@@ -233,7 +233,7 @@
     }
   ],
   "stats": {
-    "actualizado": "27/11/26",
+    "actualizado": "30/11/26",
     "kpis": [
       {
         "label": "seguidores nuevos en TikTok con los Djurtus",
@@ -259,18 +259,18 @@
         "titulo": "Noche a la luz de una vela",
         "fecha": "22/11",
         "tiktok": {
-          "vistas": 10450,
-          "likes": 877,
-          "coment": 38,
+          "vistas": 11148,
+          "likes": 961,
+          "coment": 42,
           "compart": 4
         },
         "instagram": {
-          "vistas": 2883,
+          "vistas": 2950,
           "likes": 89,
           "coment": 6,
           "compart": 0
         },
-        "nota": "Reflexión en español: en TikTok sigue creciendo (+124 seguidores), en Insta menos."
+        "nota": "Reflexión en español: en TikTok sigue creciendo (+128 seguidores), en Insta menos."
       },
       {
         "titulo": "Djurtus: orgullo de un país",
