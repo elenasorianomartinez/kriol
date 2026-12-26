@@ -54,7 +54,8 @@ const MARIA=['Tu extra de hoy: queso rallado por encima.','Tu extra de hoy: medi
 const MER='Merienda: sándwich (el de chocolate también vale), yogur con frutos secos o fruta con un vaso de leche.';
 // ---- helpers de menú
 function dia(d){const m=MENU[iso(d)];return m?{comida:m[0],cena:m[1]}:null}
-const limpio=(t,p)=>{let [a,b]=t.split(' · ');if(b&&/^Elena:/.test(b))b=null;if(b&&/^María:/.test(b))return p==='maria'?b.replace('María: ',''):a;return a};
+function basico(t){let s=t.replace(/ pardinas/g,'').replace(/caldo de huesos/g,'caldo').replace(/ (casera|caseras|casero)/g,'').replace(/ de ternera/g,'').replace(/ salado/g,'').replace(/ al horno/g,'').replace(/ de masa fina/g,'');const p=s.split(/, | con | y /).map(x=>x.trim()).filter(Boolean);if(p.length<2)return s;return p[0]+' y '+p[1].toLowerCase()}
+const limpio=(t,p)=>{let [a,b]=t.split(' · ');if(b&&/^Elena:/.test(b))b=null;if(b&&/^María:/.test(b))return p==='maria'?b.replace('María: ',''):a;return p==='maria'?basico(a):a};
 const libre=t=>/^LIBRE/.test(t);
 function sinGluten(t){const g=ingDe(t).filter(i=>i[3].g).map(i=>i[3].g);return g.length?'Sin gluten: '+[...new Set(g)].join(', '):''}
 function tarjeta(k,t,d){if(libre(t))return `<div class="m"><div class="k">${k}</div><div class="t">${t.replace('LIBRE: ','Libre: ')}</div></div>`;
