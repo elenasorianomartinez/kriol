@@ -54,19 +54,19 @@ const MARIA=['Tu extra de hoy: queso rallado por encima.','Tu extra de hoy: medi
 const MER='Merienda: sándwich (el de chocolate también vale), yogur con frutos secos o fruta con un vaso de leche.';
 // ---- helpers de menú
 function dia(d){const m=MENU[iso(d)];return m?{comida:m[0],cena:m[1]}:null}
-function basico(t){let s=t.replace(/ pardinas/g,'').replace(/caldo de huesos/g,'caldo').replace(/ (casera|caseras|casero)/g,'').replace(/ de ternera/g,'').replace(/ salado/g,'').replace(/ al horno/g,'').replace(/ de masa fina/g,'');const p=s.split(/, | con | y /).map(x=>x.trim()).filter(Boolean);if(p.length<2)return s;return p[0]+' y '+p[1].toLowerCase()}
+function basico(t){let s=t.replace(/ pardinas/g,'').replace(/caldo de huesos|caldo/g,'sopa').replace(/ (casera|caseras|casero)/g,'').replace(/ de ternera/g,'').replace(/ salado/g,'').replace(/ al horno/g,'').replace(/ de masa fina/g,'');const p=s.split(/, | con | y /).map(x=>x.trim()).filter(Boolean);if(p.length<2)return s;return p[0]+' y '+p[1].toLowerCase()}
 const limpio=(t,p)=>{let [a,b]=t.split(' · ');if(b&&/^Elena:/.test(b))b=null;if(b&&/^María:/.test(b))return p==='maria'?b.replace('María: ',''):a;return p==='maria'?basico(a):a};
 const libre=t=>/^LIBRE/.test(t);
 function sinGluten(t){const g=ingDe(t).filter(i=>i[3].g).map(i=>i[3].g);return g.length?'Sin gluten: '+[...new Set(g)].join(', '):''}
 function tarjeta(k,t,d){if(libre(t))return `<div class="m"><div class="k">${k}</div><div class="t">${t.replace('LIBRE: ','Libre: ')}</div></div>`;
  const n=limpio(t,perfil);let x=`<div class="m"><div class="k">${k}</div><div class="t">${n}</div>`;
- if(perfil==='mama'){const g=sinGluten(n);if(g)x+=`<div class="tag">${g}</div>`;const w=porque(n);if(w.length)x+=`<div class="why"><b>Por qué te viene bien:</b> ${w.join(' ')}</div>`}
+ {const g=sinGluten(n);if(g)x+=`<div class="tag">${perfil==='mama'?g:g.replace('Sin gluten: ','Mamá, sin gluten: ')}</div>`}const mb=t.split(' · ')[1];if(perfil!=='maria'&&mb&&/^María:/.test(mb))x+=`<div class="why"><b>María:</b> ${mb.replace('María: ','')}</div>`;if(perfil==='mama'){const w=porque(n);if(w.length)x+=`<div class="why"><b>Por qué te viene bien:</b> ${w.join(' ')}</div>`}
  return x+'</div>'}
 function vista(d,esMan){const m=dia(d),dow=d.getDay();let h=`<div class="top">${esMan?'Mañana':'Hoy'} · ${fecha(d)}<span>${DN[dow][0].toUpperCase()+DN[dow].slice(1)} · ${P[perfil][0]}</span></div>`;
  if(!m)return h+'<p class="note">No hay menú para este día.</p>';
  if(perfil==='papa'&&dow===ayuno())return h+`<div class="m"><div class="k">Hoy</div><div class="t">Tu día de ayuno</div><div class="why">Bebe agua, caldo o infusiones durante el día. Mañana, desayuno normal.</div></div><div class="m"><div class="k">La familia come</div><div class="why">${limpio(m.comida)} · ${limpio(m.cena)}</div></div>`;
- h+=tarjeta('Comida',m.comida,d);if(perfil==='maria')h+=`<div class="m"><div class="k">Merienda</div><div class="why">${MER}</div></div>`;h+=tarjeta('Cena',m.cena,d);
- if(perfil==='maria')h+=`<p class="note">${MARIA[d.getDate()%MARIA.length]}</p>`;
+ h+=tarjeta('Comida',m.comida,d);h+=tarjeta('Cena',m.cena,d);
+ if(perfil==='mama'||perfil==='papa')h+=`<div class="m"><div class="k">Para María</div><div class="why">${MARIA[d.getDate()%MARIA.length].replace('Tu extra de hoy: ','Extra: ')} ${MER}</div></div>`;
  if(perfil==='mama')h+=`<div class="m"><div class="k">Infusión de hoy</div><div class="why">${TES[d.getDate()%TES.length]}</div></div>`;
  const n=dia(plus(d,1));if(n){const pre=preparar(plus(d,1));h+=`<div class="m"><div class="k">${esMan?'Pasado mañana':'Para mañana'}</div><div class="t" style="font-size:24px">${pre.length?pre.join('<br>'):'Nada que dejar preparado.'}</div></div>`}
  return h}
