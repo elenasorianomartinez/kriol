@@ -133,7 +133,7 @@ function compra(){const d0=rango===1?plus(hoyD(),1):hoyD(),n=rango;const L={};
  for(let i=0;i<n;i++){const d=plus(d0,i),m=dia(d);if(!m)continue;const ay=d.getDay()===ayuno();
   for(const t of[m.comida,m.cena]){if(libre(t))continue;const [a,b]=t.split(' · ');const pers=4-(ay?1:0);
    for(const ing of ingDe(a)){const k=ing[1];L[k]=L[k]||{n:k,s:ing[2],r:0,g:ing[3].g,p:ing[3].p,h:ing[3].h};L[k].r+=ing[3].p||ing[3].h?(b&&/^María/.test(b)?pers-1:pers):1}
-   {const e=ay?'':pxDe(d,t===m.cena?'Cena':'Comida');if(e==='huevo'){L['Huevos']=L['Huevos']||{n:'Huevos',s:'Huevos y lácteos',r:0,h:1};L['Huevos'].r+=1.5}if(e==='ensalada'){for(const[k,s]of[['Tomate, cebolla y pepino','Fruta y verdura'],['Lechuga y manzana (ensalada de María)','Fruta y verdura'],['Jamón york (ensalada de María)','Charcutería']]){L[k]=L[k]||{n:k,s,r:0};L[k].r+=1}}}
+   {const e=ay?'':pxDe(d,t===m.cena?'Cena':'Comida');if(e==='huevo'){L['Huevos']=L['Huevos']||{n:'Huevos',s:'Huevos y lácteos',r:0,h:1};L['Huevos'].r+=2}if(e==='ensalada'){for(const[k,s]of[['Tomate, cebolla y pepino','Fruta y verdura'],['Lechuga y manzana (ensalada de María)','Fruta y verdura'],['Jamón york (ensalada de María)','Charcutería']]){L[k]=L[k]||{n:k,s,r:0};L[k].r+=1}}}
    if(b&&/^María/.test(b))for(const ing of ingDe(b)){const k=ing[1];L[k]=L[k]||{n:k,s:ing[2],r:0,g:ing[3].g,p:ing[3].p,h:ing[3].h};L[k].r+=1}}}
  return Object.values(L)}
 const cant=x=>x.h?`unos ${Math.ceil(x.r*2)} huevos`:x.p?`${x.r} raciones`:'';
