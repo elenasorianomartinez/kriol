@@ -112,9 +112,13 @@ function prots(t){const s=new Set();for(const i of ingDe(t)){if(/Carnicer|Charcu
 const grad=p=>`linear-gradient(90deg,${p.map((x,i)=>`${PC[x]} ${i*100/p.length}% ${(i+1)*100/p.length}%`).join(',')})`;
 function barra(t){const p=prots(t);return p.length?`<div class="pr" style="background:${grad(p)}"></div>`:''}
 const LEY=`<p class="note" style="display:flex;gap:14px;flex-wrap:wrap;opacity:1">${Object.entries(PC).map(([k,c])=>`<span><span style="display:inline-block;width:18px;height:18px;background:${c};vertical-align:-3px"></span> ${k}</span>`).join('')}</p>`;
+const PX={1:['ensalada','huevo'],2:['ensalada',''],3:['ensalada','huevo'],4:['ensalada',''],5:['','huevo'],6:['ensalada',''],0:['ensalada','huevo']};
+const pxDe=(d,k)=>{if(!d||iso(d)<'2026-12-28')return '';return PX[d.getDay()][k==='Cena'?1:0]};
+const PXM={huevo:'un huevo (revuelto o en tortilla francesa)',ensalada:'ensalada de lechuga, jamón york, queso y manzana'};
+const PXT={huevo:'un huevo (a la plancha, cocido o en tortilla)',ensalada:'ensalada de tomate, cebolla y pepino'};
 function tarjeta(k,t,d){if(libre(t))return `<div class="m"><div class="k">${k}</div><div class="t">${t.replace('LIBRE: ','Libre: ')}</div></div>`;
  const n=limpio(t,perfil);let x=`<div class="m">${barra(n)}<div class="k">${k}</div><div class="t">${n}</div>`;
- {const g=sinGluten(n);if(g)x+=`<div class="tag">${perfil==='mama'?g:g.replace('Sin gluten: ','Mamá, sin gluten: ')}</div>`}const mb=t.split(' · ')[1];if(perfil!=='maria'&&mb&&/^María:/.test(mb))x+=`<div class="why"><b>María:</b> ${mb.replace('María: ','')}</div>`;if(perfil!=='maria'&&!(mb&&/^María:/.test(mb)))x+=`<div class="why"><b>${perfil==='maria'?'Tu opción':'Opción María'}:</b> ${perfil==='maria'?mariaOp(t).replace('sin pisto, ','').replace('su ensalada','tu ensalada'):mariaOp(t)}</div>`;if(perfil==='mama'){const w=porque(n);if(w.length)x+=`<details class="rc"><summary>Dato</summary><div class="why" style="padding:0">${w.join(' ')}</div></details>`}
+ {const g=sinGluten(n);if(g)x+=`<div class="tag">${perfil==='mama'?g:g.replace('Sin gluten: ','Mamá, sin gluten: ')}</div>`}const mb=t.split(' · ')[1];if(perfil!=='maria'&&mb&&/^María:/.test(mb))x+=`<div class="why"><b>María:</b> ${mb.replace('María: ','')}</div>`;if(perfil!=='maria'&&!(mb&&/^María:/.test(mb)))x+=`<div class="why"><b>${perfil==='maria'?'Tu opción':'Opción María'}:</b> ${perfil==='maria'?mariaOp(t).replace('sin pisto, ','').replace('su ensalada','tu ensalada'):mariaOp(t)}</div>`;if(perfil==='papa'||perfil==='maria'){const e=pxDe(d,k);if(e)x+=`<div class="why"><b>Extra:</b> ${(perfil==='maria'?PXM:PXT)[e]}</div>`}if(perfil==='mama'){const w=porque(n);if(w.length)x+=`<details class="rc"><summary>Dato</summary><div class="why" style="padding:0">${w.join(' ')}</div></details>`}
  if(perfil==='maria'||perfil==='papa'){const [fa,fb]=t.split(' · ');const alt=fb&&/^María:/.test(fb)?fb.replace('María: ',''):null;x+=bloqueReceta(fa.replace(/ · .*/,''),perfil==='maria'?alt:null)}return x+'</div>'}
 function vista(d,esMan){const m=dia(d),dow=d.getDay();let h=`<div class="top">${esMan?'Mañana':'Hoy'} · ${fecha(d)}<span>${DN[dow][0].toUpperCase()+DN[dow].slice(1)} · ${P[perfil][0]}</span></div>`;
  if(!m)return h+'<p class="note">No hay menú para este día.</p>';
@@ -129,6 +133,7 @@ function compra(){const d0=rango===1?plus(hoyD(),1):hoyD(),n=rango;const L={};
  for(let i=0;i<n;i++){const d=plus(d0,i),m=dia(d);if(!m)continue;const ay=d.getDay()===ayuno();
   for(const t of[m.comida,m.cena]){if(libre(t))continue;const [a,b]=t.split(' · ');const pers=4-(ay?1:0);
    for(const ing of ingDe(a)){const k=ing[1];L[k]=L[k]||{n:k,s:ing[2],r:0,g:ing[3].g,p:ing[3].p,h:ing[3].h};L[k].r+=ing[3].p||ing[3].h?(b&&/^María/.test(b)?pers-1:pers):1}
+   {const e=ay?'':pxDe(d,t===m.cena?'Cena':'Comida');if(e==='huevo'){L['Huevos']=L['Huevos']||{n:'Huevos',s:'Huevos y lácteos',r:0,h:1};L['Huevos'].r+=1}if(e==='ensalada'){for(const[k,s]of[['Tomate, cebolla y pepino','Fruta y verdura'],['Lechuga y manzana (ensalada de María)','Fruta y verdura'],['Jamón york (ensalada de María)','Charcutería']]){L[k]=L[k]||{n:k,s,r:0};L[k].r+=1}}}
    if(b&&/^María/.test(b))for(const ing of ingDe(b)){const k=ing[1];L[k]=L[k]||{n:k,s:ing[2],r:0,g:ing[3].g,p:ing[3].p,h:ing[3].h};L[k].r+=1}}}
  return Object.values(L)}
 const cant=x=>x.h?`unos ${Math.ceil(x.r*2)} huevos`:x.p?`${x.r} raciones`:'';
