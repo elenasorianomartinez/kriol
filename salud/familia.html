@@ -197,7 +197,7 @@ const VA_RE=Object.entries(VA_PH).sort((a,b)=>b[0].length-a[0].length).map(([a,b
 function vaT(s){for(const[re,b]of VA_RE)s=s.replace(re,(m,p)=>p+b);return tv(s)}
 function vaDOM(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);for(const n of ns){if(n.parentElement.closest('#volver'))continue;const v=n.nodeValue,t=v.trim();if(!t)continue;n.nodeValue=VA_EX[t]?v.replace(t,VA_EX[t]):vaT(v)}root.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=vaT(e.placeholder))}
 
-const VA=()=>perfil==='papa';
+const VA=()=>false;
 // ---- render
 function render(){const A=document.getElementById('app');if(!perfil||!P[perfil]){A.innerHTML=`<main>${vQuien()}</main>`;return}
  let b=tab==='hoy'?vista(hoyD(),false):tab==='man'?vista(plus(hoyD(),1),true):tab==='sem'?vSemana():tab==='form'?vForm():tab==='val'?vValorar():vCompra();if(tab==='hoy'&&perfil==='papa')b+=vPapa();
