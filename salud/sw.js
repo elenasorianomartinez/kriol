@@ -1,4 +1,4 @@
-const C="salud-v29";
+const C="salud-v30";
 const FILES=["./","index.html","familia.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("salud-")&&x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
