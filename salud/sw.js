@@ -1,5 +1,5 @@
-const C="salud-v16";
-const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const C="salud-v17";
+const FILES=["./","index.html","familia.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("salud-")&&x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
 // La app (HTML) se pide primero a internet para ver siempre la última versión; sin red, la copia guardada.
