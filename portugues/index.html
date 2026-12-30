@@ -211,6 +211,24 @@ code{background:var(--line);padding:1px 6px;border-radius:6px}
 .mpulse{transform-box:fill-box;transform-origin:center;animation:mp 1.8s ease-out infinite}@keyframes mp{from{transform:scale(.7);opacity:1}to{transform:scale(1.9);opacity:0}}
 .mleg{display:flex;gap:12px;align-items:center;font:12px -apple-system,sans-serif;color:#6b6350;margin-top:8px}.mleg span{display:flex;align-items:center;gap:5px}.mleg i{width:10px;height:10px;border-radius:50%;display:inline-block}.mleg i.s{background:#8a1c2e}.mleg i.o{border:2.5px solid #8a1c2e;box-sizing:border-box;background:#fff}.mleg i.l{width:7px;height:7px;border:1.5px solid #a69d86}.mleg b{margin-left:auto;color:#8a1c2e}
 .pp-data .df b{font-size:18px;margin-bottom:9px}.pp-data .df label,.pp-data .d2 label{font-size:10.5px}.pp-data .d2{margin-top:22px;gap:8px 14px}.pp-data .d2 b{font-size:17px}.pp-data .pp-photo{width:118px;height:150px;border-radius:4px;overflow:hidden}.pp-data .pp-sign{font-size:30px!important;margin:auto 0 14px!important}.pp-data .pp-mrz{font-size:13px}.pp-data .dh{font-size:11px;margin-bottom:16px}
+#tasca{position:fixed;inset:0;z-index:200;background:#2a1d17;display:flex;flex-direction:column;overflow:hidden}#tasca[hidden]{display:none}
+.tq-scene{position:relative;flex:0 0 52%;background:linear-gradient(#e9dcc4,#d9c6a4)}.tq-wall{position:absolute;left:0;right:0;top:0;height:30%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23f7f6ef%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231f4ea3%22%20stroke-width%3D%221.8%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M20%204%20C24%2010%2024%2013%2020%2013%20C16%2013%2016%2010%2020%204Z%20M20%2036%20C24%2030%2024%2027%2020%2027%20C16%2027%2016%2030%2020%2036Z%20M4%2020%20C10%2016%2013%2016%2013%2020%20C13%2024%2010%2024%204%2020Z%20M36%2020%20C30%2016%2027%2016%2027%2020%20C27%2024%2030%2024%2036%2020Z%22/%3E%3Cpath%20d%3D%22M0%208%20A8%208%200%200%200%208%200%20M32%200%20A8%208%200%200%200%2040%208%20M40%2032%20A8%208%200%200%200%2032%2040%20M8%2040%20A8%208%200%200%200%200%2032%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222.5%22%20fill%3D%22%231f4ea3%22/%3E%3C/svg%3E") 0 0/36px 36px;border-bottom:6px solid #6b3f22}
+.tq-board{position:absolute;right:12px;top:calc(30% + 14px);width:42%;background:#23302a;border:6px solid #7a4a28;border-radius:6px;color:#f3f0e6;padding:8px 10px;font:12px/1.3 "Marker Felt","Chalkboard SE",Georgia,serif;transform:rotate(1.5deg);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.tq-board b{display:block;font-size:15px;letter-spacing:.05em}.tq-board span{display:block;font-size:10px;opacity:.7}.tq-board i{display:block;margin-top:6px;color:#ffd77a}.tq-board em{font-style:normal;font-size:11px}
+.tq-x{position:absolute;left:10px;top:max(10px,env(safe-area-inset-top));z-index:3;border:0;background:#2a1d17;color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px}
+.tq-pat{position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));width:48%;background:#fff;border-radius:12px;padding:6px 8px;display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tq-pat span{font-size:22px;grid-row:1/3}.tq-pat div{height:9px;background:#eee;border-radius:6px;overflow:hidden}.tq-pat i{display:block;height:100%;transition:width .4s,background .4s}.tq-pat small{font:600 10px -apple-system,sans-serif;color:#555}
+.tq-ze{position:absolute;left:10px;top:calc(30% + 6px);width:54%;display:flex;flex-direction:column;align-items:flex-start}.tq-av{font-size:64px;line-height:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.tq-bub{background:#fff;border-radius:14px;padding:9px 11px;font:15px/1.3 -apple-system,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.2);position:relative;margin-top:4px;max-width:100%}.tq-bub:before{content:"";position:absolute;left:22px;top:-8px;border:8px solid transparent;border-bottom-color:#fff;border-top:0}
+.tq-es{display:block;margin-top:6px;border:0;background:#f1ede2;border-radius:8px;padding:4px 8px;font-size:12px}.tq-tr{display:block;margin-top:5px;color:#666;font-style:italic}
+.tq-table{position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-conic-gradient(#c8323a 0 25%,#fff 0 50%) 0 0/28px 28px;box-shadow:inset 0 10px 14px -8px rgba(0,0,0,.4);border-top:3px solid #8a2a2a}
+.tq-it{position:absolute;font-size:34px;animation:thud .5s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.tq-ui{flex:1;background:#faf7f0;border-radius:18px 18px 0 0;margin-top:-14px;position:relative;padding:12px 14px max(16px,env(safe-area-inset-bottom));overflow:auto}
+.tq-time{height:5px;background:#eee;border-radius:4px;overflow:hidden;margin-bottom:10px}.tq-time i{display:block;height:100%;background:#8a1c2e;width:100%}
+.tq-q{font:700 14px -apple-system,sans-serif;color:#6b6350;margin-bottom:8px}.tq-o{width:100%;text-align:left;margin-bottom:8px}.tq-o.good{background:#e3f4e8;border-color:#2e9d5b}.tq-o.bad{background:#fbe5e5;border-color:#d0313d;text-decoration:line-through;opacity:.7}
+.tq-bill{background:#fff;font:13px/1.5 "SF Mono",Menlo,Consolas,monospace;padding:14px 16px;margin:0 auto 12px;max-width:300px;box-shadow:0 2px 8px rgba(0,0,0,.12);text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,95% 98%,90% 100%,85% 98%,80% 100%,75% 98%,70% 100%,65% 98%,60% 100%,55% 98%,50% 100%,45% 98%,40% 100%,35% 98%,30% 100%,25% 98%,20% 100%,15% 98%,10% 100%,5% 98%,0 100%)}
+.tq-bill b{font-size:16px;letter-spacing:.1em}.tq-bill small{display:block;color:#777;font-size:11px}.tq-bill hr{border:0;border-top:1px dashed #aaa;margin:8px 0}.tq-bill div{display:flex;justify-content:space-between;text-align:left}.tq-bill .tot{font-weight:800;font-size:15px}.tq-bill .vd{display:block;text-align:center;font-family:-apple-system,sans-serif;font-weight:600}
+.tq-tile{border-color:#8a1c2e!important;background:linear-gradient(135deg,#fff,#fbeeee)}
 .mapc{display:block;width:100%;text-align:left;padding:14px 16px;margin:0 0 14px;cursor:pointer;font:inherit;color:inherit}
 .mapc .mini{display:flex;align-items:center;margin-top:8px;font-size:18px}.mapc .mini i{flex:1;height:2px;margin:0 2px;background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 8px)}
 .gm{display:block;width:100%;margin-bottom:10px}.gm .ic{font-size:26px}
@@ -1797,6 +1815,68 @@ function showDiploma(){ const f=finStats(), d=fdate(S.fin||Date.now()).split("/"
 $("fin-dip").onclick=showDiploma; $("dip-x").onclick=()=>$("dipw").hidden=true; $("dip-p").onclick=()=>window.print();
 $("fin-pp").onclick=()=>{ $("final").hidden=true; show("map"); drawMap.goto=99; drawMap(); };
 const _finish=finish; finish=function(){ _finish(); checkStamps(); };
+
+/* ---------- A Tasca do Zé ---------- */
+const TQ=[
+ {z:"Boa noite! Mesa para quantos?", es:"¡Buenas noches! ¿Mesa para cuántos?", ok:"Para um, se faz favor.", it:["Per uno, per favore.","Per favore?! Isto não é Itália, amigo! 🇮🇹"], ff:["Una mesa para uno, por favor.","Ai, ai… aqui fala-se português!"]},
+ {z:"Querem pão e azeitonas para começar?", es:"¿Quieren pan y aceitunas para empezar?", ok:"Sim, obrigado.", add:["🥖","Pão e azeitonas",2.5], it:["Sì, grazie mille!","Grazie?! Diga «obrigado», homem! 🙄"], ff:["Sim, e manteiga com salsa.","Salsa? Salsa é perejil! Quer um ramo? 🌿"]},
+ {z:"E para beber?", es:"¿Y para beber?", v:[
+   {ok:"Um copo de vinho verde, por favor.", add:["🍷","Vinho verde (copo)",3], it:["Un bicchiere di vino rosso.","Bicchiere?! Que palavra é essa? 🤨"], ff:["Um vaso de vinho, por favor.","Um vaso? Quer o vinho num vaso de flores? 🪴"]},
+   {ok:"Uma imperial, se faz favor.", add:["🍺","Imperial",2], it:["Una birra, per favore.","Birra?! Aqui é cerveja, e pequena é imperial! 🍺"], ff:["Uma caña, por favor.","Cana? Cana é de pesca! 🎣"]}]},
+ {z:"Hoje temos bacalhau à brás, polvo à lagareiro e bitoque.", es:"Hoy tenemos bacalao a la brás, pulpo a la lagareiro y bistec.", v:[
+   {ok:"Queria o polvo à lagareiro.", add:["🐙","Polvo à lagareiro",16.5], it:["Vorrei gli spaghetti alla carbonara.","CARBONARA?! Isto é uma tasca portuguesa! 😤"], ff:["Queria o pulpo, por favor.","Pulpo? Diga polvo… e não é o pó do chão! 🐙"]},
+   {ok:"Queria o bacalhau à brás.", add:["🐟","Bacalhau à brás",13], it:["Una pizza margherita, grazie.","Pizza?! Vá para Nápoles! 🍕"], ff:["Queria o bacalao.","Bacalao? Aqui é bacalhau, com lh! 🐟"]}]},
+ {z:"Desculpe, já acabou. Pode ser bitoque?", es:"Perdone, ya se ha acabado. ¿Puede ser un bistec?", ok:"Pode ser, não faz mal.", add:["🥩","Bitoque",11.5], swap:1, it:["Mamma mia, che peccato!","Mamma mia?! 🤌 Estamos em Alfama!"], ff:["Vale, vale.","Vale? Vale é um vale… diga «está bem»!"]},
+ {z:"Então, está tudo bem? Gosta?", es:"Bueno, ¿está todo bien? ¿Le gusta?", ok:"Está ótimo, muito saboroso!", it:["Buonissimo, mamma mia!","Mamma mia outra vez?! 🤦"], ff:["Está muito esquisito!","Esquisito?! A comida da minha mulher é esquisita?! 😠"]},
+ {z:"Sobremesa? Temos arroz doce, baba de camelo e pastel de nata.", es:"¿Postre? Tenemos arroz con leche, «baba de camello» y pastel de nata.", v:[
+   {ok:"Uma baba de camelo, se faz favor.", add:["🍮","Baba de camelo",4], it:["Un tiramisù, per favore.","Tiramisù?! Já disse que isto não é Itália! 😤"], ff:["Um postre, por favor.","Postre? Aqui chama-se sobremesa!"]},
+   {ok:"Um pastel de nata, por favor.", add:["🥧","Pastel de nata",1.8], it:["Un cannolo, grazie.","Cannolo?! Ó homem… 🙄"], ff:["Um pastel com nata montada.","Com nata montada? Isso é um crime! 😱"]}]},
+ {z:"Um cafezinho para terminar?", es:"¿Un cafecito para terminar?", ok:"Uma bica, por favor.", add:["☕","Bica",1], it:["Un espresso, grazie.","Espresso… aqui é bica! E não diga grazie! ☕"], ff:["Um café solo, por favor.","Café solo? Coitado, está sozinho? ☕😢"]},
+ {z:"Mais alguma coisa?", es:"¿Algo más?", ok:"Não, obrigado. A conta, se faz favor.", it:["Il conto, per favore.","Il conto… quase! Mas em português é «a conta»."], ff:["O conto, por favor.","Um conto? Era uma vez um espanhol que não sabia pedir a conta… 📖"]},
+ {z:"São __T__ euros.", es:"Son __T__ euros.", ok:"Aqui tem. Fique com o troco.", it:["Ecco, grazie, arrivederci!","Arrivederci… pois, pois. 🙄"], ff:["Tome, e uma propina para si.","Propina?! Isso pagam os estudantes na universidade! 😂"]}
+];
+let TS=null;
+document.body.insertAdjacentHTML("beforeend",`<div id="tasca" hidden><div class="tq-scene"><div class="tq-wall"></div><div class="tq-board"><b>TASCA DO ZÉ</b><span>Alfama · desde 1962</span><i>Prato do dia</i><em>Bacalhau à brás · Polvo à lagareiro · Bitoque</em></div>
+ <button class="tq-x" id="tq-x">✕</button><div class="tq-pat"><span id="tq-face">😊</span><div><i id="tq-patb"></i></div><small>Paciência do Sr. Zé</small></div>
+ <div class="tq-ze"><div class="tq-av">👨🏻‍🦳</div><div class="tq-bub" id="tq-bub"></div></div><div class="tq-table" id="tq-table"></div></div>
+ <div class="tq-ui"><div class="tq-time"><i id="tq-time"></i></div><div id="tq-opts"></div></div></div>`);
+function tqClose(){ clearInterval(TS&&TS.iv); TS=null; $("tasca").hidden=true; }
+$("tq-x").onclick=tqClose;
+function startTasca(){ TS={i:0,pat:100,items:[],miss:0,rounds:TQ.map(r=>r.v?Object.assign({z:r.z,es:r.es},r.v[Math.floor(Math.random()*r.v.length)]):r)};
+  $("tq-table").innerHTML=""; $("tasca").hidden=false; tqPat(); tqStep(); }
+function tqPat(){ const p=Math.max(0,TS.pat); $("tq-patb").style.width=p+"%"; $("tq-patb").style.background=p>60?"#2e9d5b":p>30?"#e0a420":"#d0313d"; $("tq-face").textContent=p>70?"😊":p>45?"😐":p>20?"😤":"🤬"; }
+function tqTotal(){ return TS.items.reduce((s,x)=>s+x[2],0); }
+function tqStep(){ clearInterval(TS.iv); const r=TS.rounds[TS.i]; if(!r) return tqEnd(true);
+  const tot=tqTotal().toFixed(2).replace(".",","), zt=r.z.replace("__T__",tot), et=r.es.replace("__T__",tot);
+  $("tq-bub").innerHTML=`<b>${esc(zt)}</b><button class="tq-es" id="tq-es">🇪🇸 ¿Qué dice? <small>(−5 paciencia)</small></button>`; say(zt);
+  $("tq-es").onclick=()=>{ TS.pat-=5; tqPat(); $("tq-es").outerHTML=`<small class="tq-tr">${esc(et)}</small>`; };
+  const opts=shuffle([{t:r.ok,g:1},{t:r.it[0],g:0,re:r.it[1]},{t:r.ff[0],g:0,re:r.ff[1]}]);
+  $("tq-opts").innerHTML=`<div class="tq-q">¿Qué le dices a Zé?</div>`+opts.map((o,k)=>`<button class="opt tq-o" data-k="${k}">${esc(o.t)}</button>`).join("");
+  let left=100; $("tq-time").style.width="100%";
+  TS.iv=setInterval(()=>{ left-=100/150; $("tq-time").style.width=Math.max(0,left)+"%"; if(left<=0){ clearInterval(TS.iv); TS.pat-=15; tqPat(); beep(false);
+     $("tq-bub").innerHTML=`<b>Então?! Estou à espera… ⏳</b>`; say("Então? Estou à espera!"); if(TS.pat<=0) return setTimeout(()=>tqEnd(false),1200); setTimeout(tqStep,1600); } },100);
+  $("tq-opts").querySelectorAll(".tq-o").forEach(b=>b.onclick=()=>{ clearInterval(TS.iv); const o=opts[+b.dataset.k]; $("tq-opts").querySelectorAll(".tq-o").forEach(x=>x.disabled=true);
+    if(o.g){ b.classList.add("good"); beep(true); say(o.t); if(r.swap){ const k=TS.items.findIndex(x=>x[2]>10); if(k>=0){ TS.items.splice(k,1); const el=$("tq-table").querySelector(`[data-m]`); if(el) el.remove(); } }
+      if(r.add){ TS.items.push(r.add); $("tq-table").insertAdjacentHTML("beforeend",`<span class="tq-it" ${r.add[2]>10&&!r.swap?"data-m":""} style="left:${8+((TS.items.length*23)%78)}%;top:${18+((TS.items.length*37)%48)}%">${r.add[0]}</span>`); }
+      TS.i++; setTimeout(tqStep,1300); }
+    else { b.classList.add("bad"); beep(false); TS.miss++; TS.pat-=30; tqPat(); $("tq-bub").innerHTML=`<b>${esc(o.re)}</b>`; say(o.re.replace(/[^\p{L}\p{N}\s,.!?¿¡'«»-]/gu,""));
+      if(TS.pat<=0) return setTimeout(()=>tqEnd(false),1800);
+      setTimeout(()=>{ $("tq-opts").querySelectorAll(".tq-o").forEach(x=>{ if(!x.classList.contains("bad")) x.disabled=false; }); $("tq-opts").querySelector(".tq-q").textContent="Prueba otra vez…"; },1400); }
+  }); }
+function tqEnd(won){ clearInterval(TS.iv); $("tq-time").style.width="0";
+  if(!won){ $("tq-bub").innerHTML=`<b>Rua! Vá comer a Itália! 🚪</b>`; say("Rua! Vá comer a Itália!");
+    $("tq-opts").innerHTML=`<div class="fb bad"><b>Zé te ha echado de la tasca 😅</b>Se le acabó la paciencia. Le has hablado demasiado en italiano.</div><button class="big" id="tq-again">Volver a entrar</button><button class="tilebtn" id="tq-out" style="width:100%;text-align:center">Salir</button>`;
+  } else { const stars=TS.pat>70?3:TS.pat>40?2:1; addXP(20+stars*10); bumpStreak(); S.tasca=Math.max(S.tasca||0,stars); save();
+    const verdict=["","Cliente: aceitável. Ainda diz grazie.","Cliente: simpático. Quase português.","Cliente: português de gema! Volte sempre."][stars];
+    $("tq-bub").innerHTML=`<b>Obrigado! Volte sempre! 👋</b>`; say("Obrigado! Volte sempre!");
+    const tot=tqTotal(), f=v=>v.toFixed(2).replace(".",",")+" €", now=new Date();
+    $("tq-opts").innerHTML=`<div class="tq-bill"><b>TASCA DO ZÉ</b><small>Rua de São Miguel, 12 · Alfama · Lisboa</small><small>${fdate(now)} · ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")} · Mesa 7</small><hr>
+      ${TS.items.map(x=>`<div><span>${x[0]} ${esc(x[1])}</span><span>${f(x[2])}</span></div>`).join("")}<hr><div class="tot"><span>TOTAL</span><span>${f(tot)}</span></div><hr>
+      <div class="vd">${"⭐".repeat(stars)}<br>${verdict}</div><small>${TS.miss?`Trampas: ${TS.miss}`:"Sin una sola trampa"}</small></div>
+      <button class="big" id="tq-again">Otra cena</button><button class="tilebtn" id="tq-out" style="width:100%;text-align:center">Salir</button>`; }
+  $("tq-again").onclick=startTasca; $("tq-out").onclick=tqClose; }
+$("s-games").querySelector("h2").insertAdjacentHTML("afterend",`<button class="tilebtn gm tq-tile" id="g-tasca"><span class="ic">🍷</span><b>A Tasca do Zé</b><span>Pide la cena antes de que Zé pierda la paciencia</span></button>`);
+$("g-tasca").onclick=startTasca;
 /* ---------- aventura: Rafa em Lisboa ---------- */
 const ADV = [
  {who:"🚕 Taxista", pt:"Bom dia! Para onde vai?", es:"¡Buenos días! ¿Adónde va?", ok:["Para o Rossio, se faz favor.","Al Rossio, por favor."], bad:["Para a oficina, por favor.","A la oficina, por favor.","Para a oficina? O carro está avariado? 😅","«Oficina» es el taller de coches. La oficina es «o escritório»."]},
