@@ -229,6 +229,7 @@ code{background:var(--line);padding:1px 6px;border-radius:6px}
 .tq-bill{background:#fff;font:13px/1.5 "SF Mono",Menlo,Consolas,monospace;padding:14px 16px;margin:0 auto 12px;max-width:300px;box-shadow:0 2px 8px rgba(0,0,0,.12);text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,95% 98%,90% 100%,85% 98%,80% 100%,75% 98%,70% 100%,65% 98%,60% 100%,55% 98%,50% 100%,45% 98%,40% 100%,35% 98%,30% 100%,25% 98%,20% 100%,15% 98%,10% 100%,5% 98%,0 100%)}
 .tq-bill b{font-size:16px;letter-spacing:.1em}.tq-bill small{display:block;color:#777;font-size:11px}.tq-bill hr{border:0;border-top:1px dashed #aaa;margin:8px 0}.tq-bill div{display:flex;justify-content:space-between;text-align:left}.tq-bill .tot{font-weight:800;font-size:15px}.tq-bill .vd{display:block;text-align:center;font-family:-apple-system,sans-serif;font-weight:600}
 .tq-tile{border-color:#8a1c2e!important;background:linear-gradient(135deg,#fff,#fbeeee)}
+.lvup{background:#ffd400;color:#1b1b1b;text-align:center;padding:8px;font:600 14px -apple-system,sans-serif}.lvup b{font-weight:800}
 .mapc{display:block;width:100%;text-align:left;padding:14px 16px;margin:0 0 14px;cursor:pointer;font:inherit;color:inherit}
 .mapc .mini{display:flex;align-items:center;margin-top:8px;font-size:18px}.mapc .mini i{flex:1;height:2px;margin:0 2px;background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 8px)}
 .gm{display:block;width:100%;margin-bottom:10px}.gm .ic{font-size:26px}
@@ -276,7 +277,7 @@ code{background:var(--line);padding:1px 6px;border-radius:6px}
     <button class="tilebtn" id="b-topics"><span class="ic">🗂️</span><b>Por temas</b><span>Viajes, compras, recuerdos…</span></button>
     <button class="tilebtn" id="b-cards"><span class="ic">🃏</span><b>Tarjetas</b><span>Gira y repasa</span></button>
     <button class="tilebtn" id="b-chat" style="display:none"><span class="ic">📱</span><b>Descifrar chat</b><span>Mensajes de WhatsApp</span></button>
-    <button class="tilebtn" id="b-games"><span class="ic">🎮</span><b>Juegos</b><span>Falsos amigos, quiz, escuchar…</span></button>
+    <button class="tilebtn" id="b-games"><span class="ic">🎮</span><b>Juegos</b><span>Tasca, falsos amigos, quiz…</span></button>
     <button class="tilebtn" id="b-prog"><span class="ic">📊</span><b>Mi progreso</b><span>Fallos, temas y dudas</span></button>
     <button class="tilebtn" id="b-list"><span class="ic">📖</span><b>Todas las frases</b><span id="list-sub"></span></button>
   </div>
@@ -1482,7 +1483,7 @@ document.addEventListener("click",ev=>{ const el=ev.target.closest(".kr,.sol,.sa
 const _home=home;
 home=function(){ _home(); drawMapCard(); $("b-mute").textContent = S.mute? "🔇" : "🔊"; };
 $("b-mute").onclick=()=>{ S.mute=!S.mute; save(); $("b-mute").textContent=S.mute?"🔇":"🔊"; if(!S.mute) say("Olá, Rafa!"); };
-$("b-games").onclick=()=>show("games");
+$("b-games").onclick=()=>{ show("games"); try{_showG()}catch(e){} };
 $("g-order").onclick=startOrder; $("g-cards").onclick=()=>$("b-cards").click();
 $("p-review").onclick=()=>$("b-review").click(); $("p-topics2").onclick=()=>$("b-topics").click(); $("p-list").onclick=()=>$("b-list").click();
 $("today-card").onclick=()=>say(TODAY.kr);
@@ -1566,13 +1567,72 @@ const FA = [
 ];
 function startFA(){
   const ex=[{type:"explain",g:{t:"Falsos amigos",html:`<p>Palabras que <b>parecen</b> españolas pero significan otra cosa. ¡Las trampas favoritas de los españoles en Portugal!</p><p class="note">Te digo la palabra en portugués y eliges qué significa de verdad.</p>`}}];
-  pick(FA,10).forEach(([pt,trap,real,ex1,ex2])=>{ const others=pick(FA.filter(f=>f[0]!==pt&&f[2]!==real).map(f=>f[2]),2);
+  shuffle(weekPick(poolOf(FA,2),10)).forEach(([pt,trap,real,ex1,ex2])=>{ const others=pick(poolOf(FA,2).filter(f=>f[0]!==pt&&f[2]!==real).map(f=>f[2]),2);
     ex.push({type:"fa",kind:"🪤 Falso amigo",q:`¿Qué significa <span class="kr">«${esc(pt)}»</span>?`,opts:shuffle([real,trap,...others]),ans:real,say0:pt,say:ex1,
       c:{kr:`${pt} = ${real}`, es:`${ex1} → ${ex2}`, n: trap!==real?`Ojo: no es «${trap}»`:""}}); });
   L={ex,i:0,ok:0,bad:0,xp:0,pool:CARDS,retry:[],game:startFA}; show("lesson"); render();
 }
 $("g-fa").onclick=startFA;
 
+
+/* ---------- contenido que se desbloquea por semanas ---------- */
+S.start=S.start||Date.now();
+const WEEK=()=>Math.floor((Date.now()-S.start)/604800000);
+const QUIZ2=[
+ ["Qual é a capital do Algarve?","¿Cuál es la capital del Algarve?",["Faro","Lagos","Portimão"],"Faro","Su aeropuerto es por donde entra casi todo el mundo al Algarve."],
+ ["Que fruto seco é rei nos doces do Algarve?","¿Qué fruto seco reina en los dulces del Algarve?",["Amêndoa","Avelã","Noz"],"Amêndoa","Con almendra hacen figuritas de colores: los «morgadinhos»."],
+ ["O Cabo de São Vicente é o ponto mais a sudoeste de…","El Cabo de San Vicente es el punto más al suroeste de…",["Europa continental","Portugal e ilhas","África"],"Europa continental","Está a menos de una hora de Aljezur. Los atardeceres son famosos."],
+ ["Que festa há todos os anos em Aljezur?","¿Qué fiesta hay cada año en Aljezur?",["Festival da Batata-Doce","Feira do Fumeiro","Festa do Marisco"],"Festival da Batata-Doce","La batata-doce de Aljezur tiene denominación de origen."],
+ ["Que cidade é a «Cidade Invicta»?","¿Qué ciudad es la «Ciudad Invicta»?",["Porto","Lisboa","Braga"],"Porto","Nunca fue conquistada en las guerras liberales."],
+ ["Qual é a ponte mais comprida de Lisboa?","¿Cuál es el puente más largo de Lisboa?",["Vasco da Gama","25 de Abril","D. Luís"],"Vasco da Gama","Mide más de 12 km. El D. Luís está en Oporto."],
+ ["O que é um «prego»?","¿Qué es un «prego»?",["Uma sandes de bife","Um bolo","Um vinho"],"Uma sandes de bife","Literalmente es «clavo». ¡Pero en la tasca es un bocadillo de filete!"],
+ ["Com quantos países faz fronteira Portugal?","¿Con cuántos países tiene frontera Portugal?",["Um","Dois","Três"],"Um","Solo con España: es la frontera más antigua de Europa."],
+ ["Que rio chega a Lisboa?","¿Qué río llega a Lisboa?",["Tejo","Douro","Guadiana"],"Tejo","Nace en España, en la sierra de Albarracín."],
+ ["De que língua vem a palavra «azulejo»?","¿De qué idioma viene la palabra «azulejo»?",["Árabe","Latim","Grego"],"Árabe","De «az-zulayj», piedrecita pulida."],
+ ["Como se diz «autobús» em Portugal?","¿Cómo se dice «autobús» en Portugal?",["Autocarro","Ônibus","Camião"],"Autocarro","«Ônibus» es de Brasil y «camião» es camión."],
+ ["O que se come na noite de Natal?","¿Qué se cena en Nochebuena?",["Bacalhau com couves","Peru","Leitão"],"Bacalhau com couves","Esa cena se llama «a consoada»."],
+ ["Onde fica o Palácio da Pena?","¿Dónde está el Palacio da Pena?",["Sintra","Óbidos","Évora"],"Sintra","Es amarillo y rojo, parece de cuento."]];
+const QUIZ3=[
+ ["O que quer dizer «fixe»?","¿Qué quiere decir «fixe»?",["Guay","Fijo","Tarde"],"Guay","«Que fixe!» = «¡Qué guay!»."],
+ ["O «pequeno-almoço» é…","El «pequeno-almoço» es…",["O desayuno","El almuerzo","La merienda"],"O desayuno","Y el almuerzo es «o almoço»."],
+ ["O «lanche» é…","El «lanche» es…",["La merienda","El almuerzo","La cena"],"La merienda","A media tarde: galão y torrada."],
+ ["Se em Lisboa se pede uma imperial, no Porto pede-se um…","Si en Lisboa se pide una «imperial», en Oporto se pide un…",["Fino","Tubo","Caneco"],"Fino","Es la misma caña de cerveza."],
+ ["O que é a «saudade»?","¿Qué es la «saudade»?",["Echar de menos algo o a alguien","Alegría","Cansancio"],"Echar de menos algo o a alguien","Dicen que no tiene traducción exacta."],
+ ["Como se diz «zumo» em Portugal?","¿Cómo se dice «zumo» en Portugal?",["Sumo","Suco","Jugo"],"Sumo","«Suco» es de Brasil."],
+ ["Como se diz «helado» em Portugal?","¿Cómo se dice «helado» en Portugal?",["Gelado","Sorvete","Glacê"],"Gelado","En Brasil dicen «sorvete»."],
+ ["Os três grandes do futebol são Benfica, Porto e…","Los tres grandes del fútbol son Benfica, Oporto y…",["Sporting","Braga","Boavista"],"Sporting","Benfica y Sporting son de Lisboa."],
+ ["Como se diz «ordenador» em Portugal?","¿Cómo se dice «ordenador» en Portugal?",["Computador","Ordenador","Calculador"],"Computador","Y el móvil es «o telemóvel»."],
+ ["Como se diz «móvil» (teléfono) em Portugal?","¿Cómo se dice «móvil» en Portugal?",["Telemóvel","Celular","Móbil"],"Telemóvel","«Celular» es de Brasil."],
+ ["O que é um «garoto» num café?","¿Qué es un «garoto» en una cafetería?",["Un cortado pequeño","Un niño","Un bollo"],"Un cortado pequeño","También significa niño, pero en el café es un cortado."],
+ ["Em Portugal, «obrigado» diz…","En Portugal, «obrigado» lo dice…",["Un hombre","Todos igual","Solo los jóvenes"],"Un hombre","Una mujer dice «obrigada». ¡Y nadie dice «grazie»!"]];
+const FA2=[
+ ["borracha","borracha (ebria)","goma de borrar","Tens uma borracha?","¿Tienes una goma?"],
+ ["acordar","acordar","despertarse","Acordo às sete.","Me despierto a las siete."],
+ ["apelido","apodo","apellido","Qual é o seu apelido?","¿Cuál es su apellido?"],
+ ["cadeira","cadera","silla","Sente-se nesta cadeira.","Siéntese en esta silla."],
+ ["presunto","presunto (supuesto)","jamón","Uma sandes de presunto, por favor.","Un bocadillo de jamón, por favor."],
+ ["firma","firma","empresa","Trabalho numa firma de Lisboa.","Trabajo en una empresa de Lisboa."],
+ ["talher","taller","cubierto","Falta um talher na mesa.","Falta un cubierto en la mesa."],
+ ["largo","largo","ancho (y plaza)","A rua é muito larga.","La calle es muy ancha."],
+ ["fechar","fechar (poner fecha)","cerrar","Pode fechar a porta?","¿Puede cerrar la puerta?"],
+ ["assinatura","asignatura","firma","Falta a sua assinatura.","Falta su firma."]];
+const FA3=[
+ ["prenda","prenda (de ropa)","regalo","Comprei uma prenda para a Elena.","He comprado un regalo para Elena."],
+ ["contestar","contestar","replicar, protestar","Não contestes!","¡No repliques!"],
+ ["vaso","vaso","jarrón, maceta","O vaso tem flores.","El jarrón tiene flores."],
+ ["copo","copo (de nieve)","vaso","Um copo de água, por favor.","Un vaso de agua, por favor."],
+ ["sobremesa","sobremesa","postre","Que há de sobremesa?","¿Qué hay de postre?"],
+ ["cena","cena","escena","Que cena tão bonita!","¡Qué escena tan bonita!"],
+ ["salsa","salsa","perejil","Bacalhau com salsa.","Bacalao con perejil."],
+ ["rato","rato","ratón","Há um rato na cozinha!","¡Hay un ratón en la cocina!"],
+ ["ninho","niño","nido","O pássaro está no ninho.","El pájaro está en el nido."],
+ ["oficina","oficina","taller","O carro está na oficina.","El coche está en el taller."]];
+// pack 2 a partir de la semana 2, pack 3 a partir de la semana 5
+const PACKS=[[2,QUIZ2,FA2],[5,QUIZ3,FA3]];
+function poolOf(base,k){ let p=base.slice(); PACKS.forEach(pk=>{ if(WEEK()>=pk[0]) p=p.concat(pk[k]); }); const seen=new Set(); return p.filter(x=>!seen.has(x[0])&&seen.add(x[0])); }
+function weekPick(arr,n){ const w=WEEK(), h=s=>{let x=(2166136261^Math.imul(w+1,2654435761))>>>0;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619);return x>>>0;};
+  return arr.slice().sort((a,b)=>h(a[0])-h(b[0])).slice(0,n); }
+function nextUnlock(){ const pk=PACKS.find(p=>WEEK()<p[0]); if(!pk) return ""; const d=Math.ceil((S.start+pk[0]*604800000-Date.now())/86400000); return `🔒 Nuevas preguntas y falsos amigos en ${d} día${d>1?"s":""}`; }
 /* ---------- quiz de Portugal ---------- */
 const QUIZ = [
  ["Em que ano nasceu Portugal como reino?","¿En qué año nació Portugal como reino?",["1143","1500","1640"],"1143","Con el Tratado de Zamora, Castilla reconoce a Afonso Henriques como rey."],
@@ -1595,7 +1655,7 @@ const QUIZ = [
  ["Como se chama um café expresso em Lisboa?","¿Cómo se llama un café solo en Lisboa?",["Uma bica","Um galão","Um garoto"],"Uma bica","Un galão lleva mucha leche y un garoto es un cortado pequeño."]
 ];
 function startQuiz(){
-  const ex=pick(QUIZ,10).map(([q,qes,opts,ans,note])=>({type:"quiz",kind:"🇵🇹 Quiz de Portugal",q:`<span class="kr">${esc(q)}</span>`,sub:esc(qes),opts:shuffle(opts),ans,
+  const ex=shuffle(weekPick(poolOf(QUIZ,1),10)).map(([q,qes,opts,ans,note])=>({type:"quiz",kind:"🇵🇹 Quiz de Portugal",q:`<span class="kr">${esc(q)}</span>`,sub:esc(qes),opts:shuffle(opts),ans,
     c:{kr:ans, es:note}}));
   L={ex,i:0,ok:0,bad:0,xp:0,pool:CARDS,retry:[],game:startQuiz}; show("lesson"); render();
 }
@@ -1643,7 +1703,7 @@ function coverHTML(big){ const st_=routeState(), n=st_.filter(x=>x.stamp).length
    ${big?`<div class="pp-hint">Desliza para abrirlo →</div>`:`<div class="pp-side"><b>${n}/${ROUTE.length}</b><span>sellos</span></div>`}</div>`; }
 function drawMapCard(){ const st_=routeState(); const cur=[...st_].reverse().find(x=>x.open)||st_[0];
   if(S.fin){ $("map-card").innerHTML=`<div class="pp-mini">${coverHTML(false)}<div class="pp-mtxt"><div class="kind">🏁 Viaje completado</div><div style="font-size:19px;font-weight:700">Residente de verano en Aljezur 🏄</div><div class="small muted">Toca para ver tu pasaporte</div></div></div>`; return; }
-  $("map-card").innerHTML=`<div class="pp-mini">${coverHTML(false)}<div class="pp-mtxt"><div class="kind">🛂 Mi pasaporte</div><div style="font-size:19px;font-weight:700">Ahora en ${esc(cur.r.city)}</div><div class="small muted">${cur.seen}/${cur.n} frases de «${esc(cur.r.t)}»</div></div></div>`; }
+  $("map-card").innerHTML=`<div class="pp-mini">${coverHTML(false)}<div class="pp-mtxt"><div class="kind">🛂 Mi pasaporte</div><div style="font-size:19px;font-weight:700">Ahora en ${esc(cur.r.city)}</div><div class="small muted">${cur.seen}/${cur.n} frases de «${esc(cur.r.t)}» · Nivel ${LV(nStamps())}</div></div></div>`; }
 function mapSVG(st_){ const c=MAPA.c, X=-70,Y=200,W=480,H=665, PX=lo=>92.73*lo+926.98, PY=la=>-120.97*la+5309.97;
   const LBL={"Porto":[13,6,"start"],"Aveiro":[-13,6,"end"],"Coimbra":[13,6,"start"],"Nazaré":[-13,1,"end"],"Óbidos":[-13,18,"end"],"Sintra":[-13,-2,"end"],"Lisboa":[10,22,"start"],"Évora":[13,6,"start"],"Lagos":[10,22,"start"],"Aljezur":[-14,6,"end"]};
   const pts=st_.slice(1).map(x=>c[x.r.city]).filter(Boolean);
@@ -1744,10 +1804,13 @@ function postal(x, nuevo){ $("pcard").innerHTML=`<div class="ptop" style="backgr
 $("postal").onclick=ev=>{ if(ev.target.id==="postal") $("postal").hidden=true; };
 $("map-card").onclick=()=>{ show("map"); drawMap(); };
 const allDone=()=>ROUTE.every(r=>(S.stamps||{})[r.city]);
-function checkStamps(){ S.stamps=S.stamps||{}; const nw=routeState().filter(x=>!x.stamp && x.n && x.seen>=x.n);
+const LV=n=>n>=11?"B1 ✓":n>=8?"B1 inicial":n>=4?"A2":"A2 inicial";
+const nStamps=()=>Object.keys(S.stamps||{}).length;
+function checkStamps(){ S.stamps=S.stamps||{}; const lv0=LV(nStamps()); const nw=routeState().filter(x=>!x.stamp && x.n && x.seen>=x.n);
   nw.forEach(x=>S.stamps[x.r.city]=Date.now());
   if(allDone() && !S.fin){ S.fin=Date.now(); save(); setTimeout(()=>showFinal(true),900); return; }
-  if(nw.length){ save(); setTimeout(()=>{ postal(nw[0],true); say("Bem-vindo a "+nw[0].r.city+"!"); },900); } }
+  if(nw.length){ save(); const lv1=LV(nStamps()); setTimeout(()=>{ postal(nw[0],true); say("Bem-vindo a "+nw[0].r.city+"!");
+    if(lv1!==lv0) $("pcard").insertAdjacentHTML("afterbegin",`<div class="lvup">⬆️ ¡Subes de nivel! Ahora: <b>${lv1}</b></div>`); },900); } }
 function finStats(){ const seen=Object.values(S.cards||{}).filter(c=>c.seen).length; const ts=Object.values(S.stamps||{}); const days=ts.length?Math.max(1,Math.round(((S.fin||Date.now())-Math.min(...ts))/86400000)+1):0; return {seen,days,xp:S.xp||0}; }
 function resCard(){ const f=finStats(), d=fdate(S.fin||Date.now()).split("/").map(s=>s.padStart(2,"0")).join(".");
   return `<div class="rescard"><div class="rc-top"><span class="rc-flag"><i></i><i></i></span><div><b>REPÚBLICA PORTUGUESA</b><small>AUTORIZAÇÃO DE RESIDÊNCIA · DE VERÃO</small></div></div>
@@ -1877,6 +1940,8 @@ function tqEnd(won){ clearInterval(TS.iv); $("tq-time").style.width="0";
   $("tq-again").onclick=startTasca; $("tq-out").onclick=tqClose; }
 $("s-games").querySelector("h2").insertAdjacentHTML("afterend",`<button class="tilebtn gm tq-tile" id="g-tasca"><span class="ic">🍷</span><b>A Tasca do Zé</b><span>Pide la cena antes de que Zé pierda la paciencia</span></button>`);
 $("g-tasca").onclick=startTasca;
+$("s-games").querySelector("h2").insertAdjacentHTML("afterend",`<div class="small muted" id="g-week" style="margin:-6px 0 12px"></div>`);
+const _showG=()=>{ const n=nextUnlock(); $("g-week").textContent=`🗓️ Semana ${WEEK()+1}: el quiz y los falsos amigos cambian cada semana.`+(n?" "+n:""); };
 /* ---------- aventura: Rafa em Lisboa ---------- */
 const ADV = [
  {who:"🚕 Taxista", pt:"Bom dia! Para onde vai?", es:"¡Buenos días! ¿Adónde va?", ok:["Para o Rossio, se faz favor.","Al Rossio, por favor."], bad:["Para a oficina, por favor.","A la oficina, por favor.","Para a oficina? O carro está avariado? 😅","«Oficina» es el taller de coches. La oficina es «o escritório»."]},
