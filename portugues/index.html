@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Português</title>
+<meta name="description" content="Practica portugués de Portugal, también sin conexión.">
+<meta name="theme-color" content="#046a38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Português">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#fbf7f0; --card:#ffffff; --ink:#1d2321; --muted:#6b726f; --line:#e6e0d5;
+  --brand:#046a38; --brand-2:#da291c; --ok:#046a38; --ok-bg:#e3f5ea; --bad:#d1495b; --bad-bg:#fbe6e8;
+  --tile:#fff; --tile-line:#d9d2c5; --shadow:0 2px 0 var(--tile-line);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141816; --card:#1d2321; --ink:#eef1ef; --muted:#9aa39f; --line:#2c3431;
+    --brand:#1fbf6a; --brand-2:#ef3b4d; --ok:#1fbf6a; --ok-bg:#183a27; --bad:#ef6b7c; --bad-bg:#3d1d22;
+    --tile:#232a27; --tile-line:#38423e;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;width:100%;user-select:text;-webkit-user-select:text}
+.screen{max-width:560px;margin:0 auto;padding:16px;min-height:100%;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+h1{font-size:26px;margin:4px 0 2px} h2{font-size:21px;margin:8px 0 12px} h3{font-size:16px;margin:16px 0 8px;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)} .small{font-size:14px}
+.row{display:flex;gap:10px;align-items:center}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stat{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:clamp(15px,5vw,21px);white-space:nowrap}
+.stat b span{font-size:inherit;color:inherit}
+.stat > span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.big{display:block;width:100%;padding:18px;border-radius:18px;background:var(--brand);color:#fff;font-weight:700;font-size:20px;
+  box-shadow:0 5px 0 color-mix(in srgb,var(--brand) 65%,#000);margin:8px 0 14px;transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--brand) 65%,#000)}
+.big small{display:block;font-weight:500;font-size:14px;opacity:.9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tilebtn{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 12px;text-align:left;box-shadow:0 3px 0 var(--line)}
+.tilebtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.tilebtn .ic{font-size:24px;display:block;margin-bottom:4px}
+.tilebtn b{display:block}
+.tilebtn span{font-size:13px;color:var(--muted)}
+.grid .tilebtn{min-width:0}
+.grid .tilebtn > span:not(.ic){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goal{height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.goal i{display:block;height:100%;background:var(--brand-2);border-radius:9px;transition:width .4s}
+/* lesson */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.x{font-size:26px;color:var(--muted);width:36px;height:36px}
+.bar{flex:1;height:14px;background:var(--line);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:10px;transition:width .3s}
+.kind{font-size:14px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.prompt{font-size:22px;font-weight:650;margin:2px 0 18px}
+.prompt.kr{color:var(--brand)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{background:var(--tile);border:2px solid var(--tile-line);border-radius:16px;padding:14px;text-align:left;box-shadow:var(--shadow);font-size:18px}
+.opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--tile))}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.answer{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px;margin-bottom:18px;align-content:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.w{background:var(--tile);border:2px solid var(--tile-line);border-radius:12px;padding:8px 12px;box-shadow:var(--shadow);font-size:18px}
+.w.used{visibility:hidden}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .opt{font-size:15px;padding:12px;min-height:58px}
+.pairs .opt.done{opacity:.35;pointer-events:none;border-color:var(--ok)}
+.fc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;text-align:center;margin-bottom:16px}
+.fc .es{font-size:18px;color:var(--muted);margin-bottom:10px}
+.fc .kr{font-size:24px;font-weight:700;color:var(--brand)}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.spacer{flex:1}
+.foot{position:sticky;bottom:0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
+.check{width:100%;padding:16px;border-radius:16px;font-weight:700;font-size:19px;background:var(--brand);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--brand) 65%,#000)}
+.check:disabled{background:var(--line);color:var(--muted);box-shadow:none}
+.fb{border-radius:16px;padding:14px;margin-bottom:10px;font-size:16px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)} .fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb b{display:block;font-size:19px;margin-bottom:2px}
+.fb .sol{color:var(--ink);font-weight:600}
+.fb .es{color:var(--muted);font-size:14px}
+.check.ok{background:var(--ok);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 60%,#000)}
+.check.bad{background:var(--bad);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 60%,#000)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.pop{animation:pp .25s}
+@keyframes pp{50%{transform:scale(1.06)}}
+.end{text-align:center;padding-top:30px}
+.end .emoji{font-size:72px}
+.list .li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.list .li .kr{font-weight:650;color:var(--brand)} .list .li .es{font-size:14px;color:var(--muted)}
+.lvl{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;background:var(--line)}
+.lvl.on{background:var(--brand-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:15px}
+.tbar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:15px}
+.tbar .goal{flex:1}
+table{width:100%;border-collapse:collapse;font-size:15px} td{padding:6px 4px;border-bottom:1px solid var(--line)}
+code{background:var(--line);padding:1px 6px;border-radius:6px}
+.out{background:var(--card);border:2px dashed var(--brand);border-radius:14px;padding:12px;min-height:50px;font-size:18px;margin:10px 0;user-select:text;-webkit-user-select:text}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:9}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.confetti i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.back{color:var(--brand);font-weight:600;padding:6px 0;margin-bottom:6px;align-self:flex-start}
+.chat{display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
+.bub{max-width:82%;padding:10px 14px;border-radius:18px;font-size:17px;animation:pp .25s}
+.bub.npc{align-self:flex-start;background:var(--card);border:2px solid var(--line);border-bottom-left-radius:6px}
+.bub.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+.bub .who{font-size:12px;font-weight:700;color:var(--brand-2);display:block}
+.bub .tr{display:block;font-size:14px;opacity:.75;margin-top:3px}
+.bub.me .tr{opacity:.85}
+.hint{display:block;font-size:12px;color:var(--muted)}
+.flip{min-height:200px;display:flex;flex-direction:column;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- INICIO -->
+<div class="screen" id="s-home">
+  <div class="row" style="justify-content:space-between">
+    <div><h1>Português</h1><div class="muted small" id="hello">Bom dia!</div></div>
+    <div style="font-size:30px" aria-hidden="true">🇵🇹</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>🔥 <span id="st-streak">0</span></b><span>días</span></div>
+    <div class="stat"><b>⭐ <span id="st-xp">0</span></b><span>puntos</span></div>
+    <div class="stat"><b>✅ <span id="st-known">0</span></b><span>sabidas</span></div>
+  </div>
+  <div class="row small muted" style="justify-content:space-between"><span>Objetivo de hoy</span><span id="goal-txt">0/50</span></div>
+  <div class="goal"><i id="goal-bar" style="width:0"></i></div>
+  <div class="fc" id="today-card" style="text-align:left;padding:14px 16px;margin:14px 0 4px">
+    <div class="kind">🗓️ Frase del día · <span id="today-date"></span></div>
+    <div class="kr" style="font-size:20px" id="today-kr"></div><div class="es" style="font-size:15px;margin:4px 0 0" id="today-es"></div>
+  </div>
+  <div class="fb bad" id="bk-banner" hidden style="margin:12px 0 0"><b>💾 Guarda tu copia semanal</b>Si algún día borras la app, con este código recuperas tu progreso. Cópialo y guárdalo en Notas.
+    <button class="check" id="bk-btn" style="margin-top:10px;background:var(--brand-2);box-shadow:none">Copiar mi código</button>
+    <textarea id="bk-code" rows="3" hidden style="margin-top:8px"></textarea></div>
+  <button class="big" id="b-lesson">Lección de hoy<small id="lesson-sub">10 ejercicios · unos 5 minutos</small></button>
+  <div class="grid">
+    <button class="tilebtn" id="b-order" style="grid-column:1/-1"><span class="ic">🧱</span><b>Ordenar frases</b><span>Monta frases palabra a palabra para pillar el orden</span></button>
+    <button class="tilebtn" id="b-tr" style="grid-column:1/-1;display:none"><span class="ic">🔎</span><b>Traductor</b><span>Pregúntale a Claude cómo se dice algo</span></button>
+    <button class="tilebtn" id="b-conv"><span class="ic">💬</span><b>Conversaciones</b><span id="conv-sub">8 situaciones</span></button>
+    <button class="tilebtn" id="b-gram"><span class="ic">🧩</span><b>Mini gramática</b><span>verbos, pasado, pronombres…</span></button>
+    <button class="tilebtn" id="b-review"><span class="ic">🔁</span><b>Repasar fallos</b><span id="rev-sub">Lo que más te cuesta</span></button>
+    <button class="tilebtn" id="b-topics"><span class="ic">🗂️</span><b>Por temas</b><span>Viajes, compras, recuerdos…</span></button>
+    <button class="tilebtn" id="b-cards"><span class="ic">🃏</span><b>Tarjetas</b><span>Gira y repasa</span></button>
+    <button class="tilebtn" id="b-chat" style="display:none"><span class="ic">📱</span><b>Descifrar chat</b><span>Mensajes de WhatsApp</span></button>
+    <button class="tilebtn" id="b-prog"><span class="ic">📊</span><b>Mi progreso</b><span>Temas y dudas</span></button>
+    <button class="tilebtn" id="b-list"><span class="ic">📖</span><b>Todas las frases</b><span id="list-sub"></span></button>
+  </div>
+  <p class="muted small" style="margin-top:18px">Funciona sin conexión. El progreso se guarda en este móvil. <span id="offline-ok"></span><br><span id="cloud"></span></p>
+</div>
+
+<!-- CONVERSACIONES (lista) -->
+<div class="screen" id="s-convs" hidden>
+  <button class="back" data-home>‹ Inicio</button>
+  <h2>Conversaciones</h2>
+  <p class="muted small">Toca un mensaje para ver qué significa. Elige lo que dirías tú.</p>
+  <div id="cv-list"></div>
+</div>
+<!-- CONVERSACIÓN -->
+<div class="screen" id="s-conv" hidden>
+  <div class="top"><button class="x" id="cv-close" aria-label="Salir">✕</button><div class="bar"><i id="cv-bar"></i></div></div>
+  <div class="kind" id="cv-title"></div>
+  <div id="cv-chat" class="chat"></div>
+  <div class="spacer"></div>
+  <div class="foot"><div class="muted small" id="cv-task" style="margin-bottom:8px;font-weight:600"></div><div class="opts" id="cv-opts"></div></div>
+</div>
+<!-- TRADUCTOR -->
+<div class="screen" id="s-tr" hidden>
+  <button class="back" data-home>‹ Inicio</button>
+  <h2>Traductor</h2>
+  <p class="muted small">Escribe en español o portugués y dale al botón: se copia la pregunta y se abre Claude. Pégala en el hilo «Aprender crioulo» y la respuesta te aparece también aquí y en tus lecciones.</p>
+  <textarea id="tr-in" rows="3" placeholder="Ej.: ¿Mañana vienes a entrenar?"></textarea>
+  <button class="big" id="tr-ask">Copiar y abrir Claude</button>
+  <textarea id="tr-copy" rows="2" hidden></textarea>
+  <p class="muted small" id="tr-note" hidden>Copiada ✅ Pégala en el hilo «Aprender crioulo».</p>
+  <h3>Mis preguntas</h3>
+  <div class="list" id="tr-ans"><p class="muted small">Todavía no has preguntado nada.</p></div>
+  <h3 id="tr-h2" hidden>Diccionario (palabra por palabra, sin internet)</h3><table id="tr-w"></table>
+</div>
+<!-- GRAMÁTICA -->
+<div class="screen" id="s-gram" hidden>
+  <button class="back" data-home>‹ Inicio</button>
+  <h2>Mini gramática</h2>
+  <p class="muted small">Una explicación corta y ejercicios solo de eso. Al nivel del libro <i>Português a Valer 2</i>.</p>
+  <div id="g-list"></div>
+</div>
+
+<!-- VERBOS -->
+<div class="screen" id="s-verb" hidden>
+  <button class="back" id="v-back">‹ Gramática</button>
+  <h2>Verbos</h2>
+  <p class="muted small">Busca en español o en portugués y te salen todas las formas: presente, pasado, imperfecto, futuro…</p>
+  <input id="v-q" type="search" placeholder="🔎 Ej.: comer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);box-sizing:border-box">
+  <h3 id="v-h">Los verbos que salen en tus frases</h3>
+  <div class="list" id="v-list"></div>
+</div>
+<div class="screen" id="s-vdet" hidden>
+  <button class="back" id="vd-back">‹ Verbos</button>
+  <div id="vd-body"></div>
+</div>
+
+<!-- LECCIÓN -->
+<div class="screen" id="s-lesson" hidden>
+  <div class="top"><button class="x" id="l-close" aria-label="Salir">✕</button><div class="bar"><i id="l-bar"></i></div></div>
+  <div id="l-body"></div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div id="l-fb"></div>
+    <button class="check" id="l-check" disabled>Comprobar</button>
+  </div>
+</div>
+
+<!-- FIN -->
+<div class="screen" id="s-end" hidden>
+  <div class="end">
+    <div class="emoji" id="e-emoji">🎉</div>
+    <h2 id="e-title">¡Lección completada!</h2>
+    <p class="muted" id="e-text"></p>
+    <div class="stats"><div class="stat"><b id="e-xp">0</b><span>⭐ puntos</span></div><div class="stat"><b id="e-acc">0%</b><span>🎯 aciertos</span></div><div class="stat"><b id="e-streak">0</b><span>🔥 racha</span></div></div>
+  </div>
+  <div class="spacer"></div>
+  <button class="big" id="e-more">Otra lección</button>
+  <button class="tilebtn" id="e-home" style="text-align:center">Volver al inicio</button>
+</div>
+
+<!-- TEMAS -->
+<div class="screen" id="s-topics" hidden>
+  <button class="back" data-home>‹ Inicio</button>
+  <h2>Practicar un tema</h2>
+  <div id="t-list"></div>
+</div>
+
+<!-- TARJETAS -->
+<div class="screen" id="s-cards" hidden>
+  <button class="back" data-home>‹ Inicio</button>
+  <h2>Tarjetas</h2>
+  <div class="chips" style="margin-bottom:12px"><button class="chip" id="c-dir">Español → portugués</button><button class="chip" id="c-topic">Todas</button></div>
+  <div class="fc flip" id="c-card"></div>
+  <div class="spacer"></div>
+  <div class="grid"><button class="tilebtn" id="c-no" style="text-align:center">😕 Me ha costado</button><button class="tilebtn" id="c-yes" style="text-align:center">😎 La sé</button></div>
+</div>
+
+<!-- CHAT -->
+<div class="screen" id="s-chat" hidden>
+  <button class="back" data-home>‹ Inicio</button>
+  <h2>Descifrar WhatsApp</h2>
+  <p class="muted small">Pega un mensaje escrito "a lo chat" y lo paso a la ortografía del libro.</p>
+  <textarea id="ch-in" rows="3" placeholder="buna bim treina aos?"></textarea>
+  <div class="out" id="ch-out"></div>
+  <h3>Chuleta</h3>
+  <table id="ch-tab"></table>
+</div>
+
+<!-- PROGRESO -->
+<div class="screen" id="s-prog" hidden>
+  <button class="back" data-home>‹ Inicio</button>
+  <h2>Mi progreso</h2>
+  <div id="p-topics"></div>
+  <h3>Lo que más te cuesta</h3>
+  <div class="list" id="p-hard"></div>
+  <h3>Mis dudas</h3>
+  <div class="list" id="p-dudas"></div>
+  <button class="big" id="p-dudas-send" hidden>Enviar dudas a Claude</button>
+  <textarea id="p-dudas-txt" rows="5" hidden></textarea>
+  <p class="muted small" id="p-dudas-note" hidden>Copiadas ✅ Pégalas en un mensaje a Elena (o en Claude) y te las resolvemos.</p>
+  <button class="tilebtn" id="p-dudas-done" hidden style="text-align:center;width:100%;margin-top:8px">Hecho, ya las he pegado (borrar de la lista)</button>
+  <h3>Enviar mi progreso</h3>
+  <p class="muted small">Manda el resumen a Elena por WhatsApp y así sabe qué te cuesta más.</p>
+  <button class="big" id="p-share">Compartir mi progreso</button>
+  <h3>Copia de seguridad</h3>
+  <p class="muted small">Para pasar el progreso a otro móvil: copia el código y pégalo allí.</p>
+  <div class="grid"><button class="tilebtn" id="p-export" style="text-align:center">Copiar código</button><button class="tilebtn" id="p-import" style="text-align:center">Pegar código</button></div>
+  <textarea id="p-code" rows="3" hidden placeholder="Pega aquí el código"></textarea>
+  <button class="tilebtn" id="p-load" hidden style="text-align:center;margin-top:8px">Cargar progreso</button>
+</div>
+
+<!-- LISTA -->
+<div class="screen" id="s-list" hidden>
+  <button class="back" data-home>‹ Inicio</button>
+  <h2>Todas las frases</h2>
+  <input id="l-search" placeholder="Buscar en español o portugués…" style="margin-bottom:12px">
+  <p class="muted small">Frases al nivel de <i>Português a Valer 2</i> (A2-B1), portugués de Portugal.</p>
+  <div class="list" id="l-all"></div>
+</div>
+
+<script>
+const CARDS = [{"t": "Presentarse", "es": "¿Cómo te llamas? — Me llamo Rafael.", "kr": "Como te chamas? — Chamo-me Rafael.", "n": "En Portugal el pronombre va detrás: chamo-me (no «me chamo»).", "star": false}, {"t": "Presentarse", "es": "¿De dónde eres? — Soy español, de Valencia.", "kr": "De onde és? — Sou espanhol, de Valência.", "n": "", "star": false}, {"t": "Presentarse", "es": "¿Dónde vives? — Vivo en Valencia.", "kr": "Onde vives? — Moro em Valência.", "n": "morar = vivir (en un sitio)", "star": false}, {"t": "Presentarse", "es": "¿A qué te dedicas?", "kr": "O que fazes na vida?", "n": "", "star": false}, {"t": "Presentarse", "es": "¿Trabajas o estás jubilado?", "kr": "Trabalhas ou estás reformado?", "n": "reformado = jubilado (en Brasil: aposentado)", "star": false}, {"t": "Presentarse", "es": "Tengo una hija que trabaja en África.", "kr": "Tenho uma filha que trabalha em África.", "n": "", "star": false}, {"t": "Presentarse", "es": "Hablo español, valenciano y un poco de inglés.", "kr": "Falo espanhol, valenciano e um pouco de inglês.", "n": "", "star": false}, {"t": "Presentarse", "es": "Estudio portugués porque me gusta mucho Portugal.", "kr": "Estudo português porque gosto muito de Portugal.", "n": "gostar DE: siempre con «de».", "star": false}, {"t": "Presentarse", "es": "Empecé a estudiar portugués el año pasado.", "kr": "Comecei a estudar português no ano passado.", "n": "começar a + infinitivo", "star": false}, {"t": "Presentarse", "es": "Un defecto: soy un poco impaciente.", "kr": "Um defeito: sou um bocado impaciente.", "n": "um bocado = un poco (muy portugués)", "star": false}, {"t": "Presentarse", "es": "Una cualidad: soy muy simpático.", "kr": "Uma qualidade: sou muito simpático.", "n": "", "star": false}, {"t": "Presentarse", "es": "En mi tiempo libre me gusta cocinar y pasear.", "kr": "Nos tempos livres gosto de cozinhar e passear.", "n": "", "star": false}, {"t": "Presentarse", "es": "Encantado de conocerte.", "kr": "Muito prazer em conhecer-te.", "n": "", "star": false}, {"t": "Presentarse", "es": "¿Cuántos años tienes?", "kr": "Quantos anos tens?", "n": "", "star": false}, {"t": "Presentarse", "es": "El año que viene me gustaría ir a Lisboa.", "kr": "No próximo ano gostava de ir a Lisboa.", "n": "gostava de = me gustaría (más usado que «gostaria»)", "star": false}, {"t": "Presentarse", "es": "Llevo un año estudiando portugués.", "kr": "Estudo português há um ano.", "n": "há + tiempo = hace / desde hace", "star": false}, {"t": "Presentarse", "es": "Este es mi amigo Paco.", "kr": "Este é o meu amigo Paco.", "n": "En Portugal se pone artículo: o meu, a minha.", "star": false}, {"t": "Vacaciones", "es": "¿Qué tal las vacaciones? — Fueron estupendas.", "kr": "Então, como foram as férias? — Foram ótimas.", "n": "", "star": false}, {"t": "Vacaciones", "es": "Fui a Oporto con mi mujer.", "kr": "Fui ao Porto com a minha mulher.", "n": "ir A: fui ao Porto, fui à praia.", "star": false}, {"t": "Vacaciones", "es": "Estuvimos dos semanas en el Algarve.", "kr": "Estivemos duas semanas no Algarve.", "n": "", "star": false}, {"t": "Vacaciones", "es": "¿Ya has estado en Madeira? — Todavía no.", "kr": "Já foste à Madeira? — Ainda não.", "n": "Ya/todavía no + pretérito perfeito simple (no compuesto).", "star": false}, {"t": "Vacaciones", "es": "Nunca he estado en Brasil.", "kr": "Nunca fui ao Brasil.", "n": "En portugués no se usa el «he estado»: nunca fui.", "star": false}, {"t": "Vacaciones", "es": "Hicimos muchas fotos.", "kr": "Tirámos muitas fotografias.", "n": "tirar fotografias = hacer fotos · tirámos (pasado) / tiramos (presente)", "star": false}, {"t": "Vacaciones", "es": "El hotel estaba cerca de la playa.", "kr": "O hotel ficava perto da praia.", "n": "ficar = estar situado", "star": false}, {"t": "Vacaciones", "es": "El agua del mar estaba muy fría.", "kr": "A água do mar estava muito fria.", "n": "", "star": false}, {"t": "Vacaciones", "es": "Volvimos a casa el domingo.", "kr": "Voltámos para casa no domingo.", "n": "", "star": false}, {"t": "Vacaciones", "es": "Fuimos a través de una agencia de viajes.", "kr": "Fomos através de uma agência de viagens.", "n": "", "star": false}, {"t": "Vacaciones", "es": "Mi viaje favorito fue a Italia.", "kr": "A minha viagem preferida foi a Itália.", "n": "", "star": false}, {"t": "Vacaciones", "es": "Ayer vi una película muy buena.", "kr": "Ontem vi um filme muito bom.", "n": "", "star": false}, {"t": "Vacaciones", "es": "Anteayer comimos bacalao en un restaurante.", "kr": "Anteontem comemos bacalhau num restaurante.", "n": "num = em + um", "star": false}, {"t": "Vacaciones", "es": "Hace dos semanas estuve en Lisboa.", "kr": "Há duas semanas estive em Lisboa.", "n": "", "star": false}, {"t": "Vacaciones", "es": "¿Qué hiciste el fin de semana?", "kr": "O que fizeste no fim de semana?", "n": "", "star": false}, {"t": "Vacaciones", "es": "No hice nada especial, descansé.", "kr": "Não fiz nada de especial, descansei.", "n": "", "star": false}, {"t": "Vacaciones", "es": "Dijeron que la ciudad es muy bonita.", "kr": "Disseram que a cidade é muito bonita.", "n": "", "star": false}, {"t": "Vacaciones", "es": "Trajimos vino de Oporto para la familia.", "kr": "Trouxemos vinho do Porto para a família.", "n": "trazer → trouxe, trouxemos", "star": false}, {"t": "Vacaciones", "es": "Salimos temprano para no pillar tráfico.", "kr": "Saímos cedo para não apanhar trânsito.", "n": "apanhar = coger, pillar", "star": false}, {"t": "Noticias", "es": "¿Has visto esta noticia?", "kr": "Viste esta notícia?", "n": "", "star": false}, {"t": "Noticias", "es": "Leo el periódico todas las mañanas.", "kr": "Leio o jornal todas as manhãs.", "n": "jornal = periódico", "star": false}, {"t": "Noticias", "es": "Según el periódico, mañana va a llover.", "kr": "Segundo o jornal, amanhã vai chover.", "n": "", "star": false}, {"t": "Noticias", "es": "En mi opinión, eso no tiene sentido.", "kr": "Na minha opinião, isso não faz sentido.", "n": "fazer sentido = tener sentido", "star": false}, {"t": "Noticias", "es": "Estoy de acuerdo contigo.", "kr": "Concordo contigo.", "n": "concordar = estar de acuerdo", "star": false}, {"t": "Noticias", "es": "No estoy de acuerdo en absoluto.", "kr": "Não concordo nada.", "n": "", "star": false}, {"t": "Noticias", "es": "Creo que tienes razón.", "kr": "Acho que tens razão.", "n": "achar = creer, opinar (muy usado)", "star": false}, {"t": "Noticias", "es": "Por un lado es bueno, por otro es caro.", "kr": "Por um lado é bom, por outro é caro.", "n": "", "star": false}, {"t": "Noticias", "es": "Además de caro, es muy lento.", "kr": "Além de caro, é muito lento.", "n": "além de = además de", "star": false}, {"t": "Noticias", "es": "No me gustó nada la noticia.", "kr": "Não gostei nada da notícia.", "n": "", "star": false}, {"t": "Noticias", "es": "Es una noticia buenísima.", "kr": "É uma notícia ótima.", "n": "", "star": false}, {"t": "Noticias", "es": "Hay que proteger el medio ambiente.", "kr": "É preciso proteger o ambiente.", "n": "o ambiente = el medio ambiente", "star": false}, {"t": "Noticias", "es": "Por eso hay que reciclar más.", "kr": "Por isso é preciso reciclar mais.", "n": "", "star": false}, {"t": "Noticias", "es": "El presidente dio una entrevista ayer.", "kr": "O presidente deu uma entrevista ontem.", "n": "", "star": false}, {"t": "Noticias", "es": "La gente debería comer de forma más sana.", "kr": "As pessoas deviam comer de forma mais saudável.", "n": "as pessoas = la gente (plural)", "star": false}, {"t": "Noticias", "es": "Lo vi en las noticias de la televisión.", "kr": "Vi isso no telejornal.", "n": "telejornal = telediario", "star": false}, {"t": "Noticias", "es": "¡No me digas! ¿En serio?", "kr": "Não me digas! A sério?", "n": "", "star": false}, {"t": "Recuerdos", "es": "Cuando era pequeño, vivía en un pueblo.", "kr": "Quando era pequeno, morava numa aldeia.", "n": "Imperfeito: costumbres y descripciones del pasado.", "star": false}, {"t": "Recuerdos", "es": "Todos los días iba a la escuela andando.", "kr": "Todos os dias ia para a escola a pé.", "n": "", "star": false}, {"t": "Recuerdos", "es": "Mi escuela era pequeña y tenía un patio grande.", "kr": "A minha escola era pequena e tinha um recreio grande.", "n": "recreio = patio del recreo", "star": false}, {"t": "Recuerdos", "es": "Mi maestra se llamaba doña Pilar.", "kr": "A minha professora chamava-se Dona Pilar.", "n": "", "star": false}, {"t": "Recuerdos", "es": "En verano jugábamos en la calle hasta tarde.", "kr": "No verão brincávamos na rua até tarde.", "n": "brincar = jugar (niños) · jogar = jugar a un juego o deporte", "star": false}, {"t": "Recuerdos", "es": "No teníamos móvil ni ordenador.", "kr": "Não tínhamos telemóvel nem computador.", "n": "telemóvel = móvil (en Portugal)", "star": false}, {"t": "Recuerdos", "es": "Antes la gente escribía cartas.", "kr": "Antigamente as pessoas escreviam cartas.", "n": "antigamente = antes, en otros tiempos", "star": false}, {"t": "Recuerdos", "es": "Mi padre trabajaba en una fábrica.", "kr": "O meu pai trabalhava numa fábrica.", "n": "", "star": false}, {"t": "Recuerdos", "es": "Mi madre cocinaba muy bien.", "kr": "A minha mãe cozinhava muito bem.", "n": "", "star": false}, {"t": "Recuerdos", "es": "Los domingos íbamos a casa de los abuelos.", "kr": "Aos domingos íamos a casa dos avós.", "n": "aos domingos = los domingos (costumbre)", "star": false}, {"t": "Recuerdos", "es": "Veíamos la televisión en blanco y negro.", "kr": "Víamos televisão a preto e branco.", "n": "", "star": false}, {"t": "Recuerdos", "es": "¿Podrías ayudarme, por favor?", "kr": "Podias ajudar-me, por favor?", "n": "Imperfeito para pedir con educación: podias, queria.", "star": false}, {"t": "Recuerdos", "es": "Quería un café, por favor.", "kr": "Queria um café, por favor.", "n": "", "star": false}, {"t": "Recuerdos", "es": "Estaba durmiendo cuando sonó el teléfono.", "kr": "Estava a dormir quando o telefone tocou.", "n": "estar a + infinitivo = estar + gerundio", "star": false}, {"t": "Recuerdos", "es": "Llovía mucho cuando salí de casa.", "kr": "Chovia muito quando saí de casa.", "n": "", "star": false}, {"t": "Recuerdos", "es": "En los años ochenta escuchaba mucha música.", "kr": "Nos anos oitenta ouvia muita música.", "n": "", "star": false}, {"t": "Recuerdos", "es": "Antes fumaba, pero lo dejé.", "kr": "Antes fumava, mas deixei de fumar.", "n": "deixar de = dejar de", "star": false}, {"t": "Recuerdos", "es": "Normalmente me levantaba a las siete.", "kr": "Normalmente levantava-me às sete.", "n": "", "star": false}, {"t": "Recuerdos", "es": "De joven era muy tímido.", "kr": "Em jovem era muito tímido.", "n": "", "star": false}, {"t": "Tecnología", "es": "No tengo mucho tiempo para las redes sociales.", "kr": "Não tenho muito tempo para as redes sociais.", "n": "", "star": false}, {"t": "Tecnología", "es": "Mi hija me enseñó a usar WhatsApp.", "kr": "A minha filha ensinou-me a usar o WhatsApp.", "n": "", "star": false}, {"t": "Tecnología", "es": "Se me ha olvidado la contraseña.", "kr": "Esqueci-me da palavra-passe.", "n": "esquecer-se de = olvidarse de · palavra-passe = contraseña", "star": false}, {"t": "Tecnología", "es": "¿Me mandas la foto por correo?", "kr": "Mandas-me a fotografia por e-mail?", "n": "", "star": false}, {"t": "Tecnología", "es": "El móvil no tiene batería.", "kr": "O telemóvel não tem bateria.", "n": "", "star": false}, {"t": "Tecnología", "es": "Tengo que cargar el móvil.", "kr": "Tenho de carregar o telemóvel.", "n": "ter de = tener que", "star": false}, {"t": "Tecnología", "es": "No hay internet en el hotel.", "kr": "Não há internet no hotel.", "n": "", "star": false}, {"t": "Tecnología", "es": "¿Cuál es la contraseña del wifi?", "kr": "Qual é a palavra-passe do wi-fi?", "n": "", "star": false}, {"t": "Tecnología", "es": "La ventaja es que es rápido.", "kr": "A vantagem é que é rápido.", "n": "", "star": false}, {"t": "Tecnología", "es": "La desventaja es que pasamos demasiado tiempo con la pantalla.", "kr": "A desvantagem é que passamos demasiado tempo ao ecrã.", "n": "ecrã = pantalla (en Portugal)", "star": false}, {"t": "Tecnología", "es": "El chico que vive al lado es informático.", "kr": "O rapaz que mora ao lado é informático.", "n": "rapaz = chico · que = pronombre relativo", "star": false}, {"t": "Tecnología", "es": "La persona con quien hablé fue muy amable.", "kr": "A pessoa com quem falei foi muito simpática.", "n": "com quem = con quien", "star": false}, {"t": "Tecnología", "es": "Esta es la ciudad donde nací.", "kr": "Esta é a cidade onde nasci.", "n": "", "star": false}, {"t": "Tecnología", "es": "Es imposible vivir sin internet hoy en día.", "kr": "É impossível viver sem internet hoje em dia.", "n": "", "star": false}, {"t": "Tecnología", "es": "Acabo de enviarte un mensaje.", "kr": "Acabei de te enviar uma mensagem.", "n": "acabar de + infinitivo = acabar de", "star": false}, {"t": "Cultura", "es": "¿Has visto alguna película portuguesa?", "kr": "Já viste algum filme português?", "n": "", "star": false}, {"t": "Cultura", "es": "Ya había visto ese actor en otra serie.", "kr": "Já tinha visto esse ator noutra série.", "n": "Mais-que-perfeito: tinha + participio = había + participio", "star": false}, {"t": "Cultura", "es": "Cuando llegamos, la película ya había empezado.", "kr": "Quando chegámos, o filme já tinha começado.", "n": "", "star": false}, {"t": "Cultura", "es": "Nunca había oído fado en directo.", "kr": "Nunca tinha ouvido fado ao vivo.", "n": "ao vivo = en directo", "star": false}, {"t": "Cultura", "es": "La fiesta de San Antonio es en junio.", "kr": "A festa de Santo António é em junho.", "n": "Los meses van en minúscula.", "star": false}, {"t": "Cultura", "es": "En las fiestas se comen sardinas asadas.", "kr": "Nos santos populares comem-se sardinhas assadas.", "n": "", "star": false}, {"t": "Cultura", "es": "Me gustaría visitar el museo del azulejo.", "kr": "Gostava de visitar o museu do azulejo.", "n": "", "star": false}, {"t": "Cultura", "es": "¿A qué hora abre el museo?", "kr": "A que horas abre o museu?", "n": "", "star": false}, {"t": "Cultura", "es": "La entrada es gratis los domingos.", "kr": "A entrada é gratuita aos domingos.", "n": "", "star": false}, {"t": "Cultura", "es": "El teatro estaba lleno.", "kr": "O teatro estava cheio.", "n": "", "star": false}, {"t": "Cultura", "es": "¿Qué significa esta expresión?", "kr": "O que quer dizer esta expressão?", "n": "querer dizer = significar", "star": false}, {"t": "Cultura", "es": "Las vistas desde el castillo son preciosas.", "kr": "As vistas do castelo são lindíssimas.", "n": "", "star": false}, {"t": "Cultura", "es": "Me encanta la comida portuguesa.", "kr": "Adoro a comida portuguesa.", "n": "", "star": false}, {"t": "Cultura", "es": "El pastel de nata es mi postre favorito.", "kr": "O pastel de nata é a minha sobremesa preferida.", "n": "sobremesa = postre", "star": false}, {"t": "Cultura", "es": "En Navidad se come bacalao.", "kr": "No Natal come-se bacalhau.", "n": "", "star": false}, {"t": "Cultura", "es": "En Nochevieja comemos doce uvas.", "kr": "Na passagem de ano comemos doze passas.", "n": "En Portugal son pasas (passas), no uvas.", "star": false}, {"t": "Cultura", "es": "¡Feliz Año Nuevo!", "kr": "Feliz Ano Novo!", "n": "", "star": false}, {"t": "Deporte", "es": "Antes no hacía deporte, ahora camino todos los días.", "kr": "Antes não fazia desporto, agora caminho todos os dias.", "n": "desporto = deporte (en Portugal)", "star": false}, {"t": "Deporte", "es": "Voy al gimnasio tres veces por semana.", "kr": "Vou ao ginásio três vezes por semana.", "n": "", "star": false}, {"t": "Deporte", "es": "El sábado hicimos una ruta por la montaña.", "kr": "No sábado fizemos um trilho na serra.", "n": "trilho = sendero · serra = sierra, montaña", "star": false}, {"t": "Deporte", "es": "Hoy hace sol y calor.", "kr": "Hoje está sol e calor.", "n": "", "star": false}, {"t": "Deporte", "es": "Mañana va a llover.", "kr": "Amanhã vai chover.", "n": "", "star": false}, {"t": "Deporte", "es": "Hace mucho viento.", "kr": "Está muito vento.", "n": "", "star": false}, {"t": "Deporte", "es": "¿Qué tiempo hace en Lisboa?", "kr": "Como está o tempo em Lisboa?", "n": "", "star": false}, {"t": "Deporte", "es": "Estoy en forma, pero me duele la rodilla.", "kr": "Estou em forma, mas dói-me o joelho.", "n": "doer: dói-me = me duele", "star": false}, {"t": "Deporte", "es": "Tienes que beber más agua.", "kr": "Tens de beber mais água.", "n": "", "star": false}, {"t": "Deporte", "es": "Lo vi ayer en el gimnasio.", "kr": "Vi-o ontem no ginásio.", "n": "En Portugal el pronombre va detrás: vi-o.", "star": false}, {"t": "Deporte", "es": "No lo vi ayer.", "kr": "Não o vi ontem.", "n": "Con «não» el pronombre va delante: não o vi.", "star": false}, {"t": "Deporte", "es": "¿Las zapatillas? Las compré en el centro.", "kr": "As sapatilhas? Comprei-as no centro.", "n": "", "star": false}, {"t": "Deporte", "es": "Le di la toalla a mi amigo.", "kr": "Dei a toalha ao meu amigo.", "n": "", "star": false}, {"t": "Deporte", "es": "Le dije que viniera conmigo.", "kr": "Disse-lhe para vir comigo.", "n": "lhe = le", "star": false}, {"t": "Deporte", "es": "Juego al pádel con mis amigos.", "kr": "Jogo padel com os meus amigos.", "n": "", "star": false}, {"t": "Deporte", "es": "Prefiero caminar junto al mar.", "kr": "Prefiro caminhar à beira-mar.", "n": "", "star": false}, {"t": "Compras", "es": "¿Has traído la lista de la compra?", "kr": "Trouxeste a lista das compras?", "n": "", "star": false}, {"t": "Compras", "es": "Necesito comprar fruta y verdura.", "kr": "Preciso de comprar fruta e legumes.", "n": "precisar DE = necesitar", "star": false}, {"t": "Compras", "es": "¿Cuánto cuesta? — Son dos euros el kilo.", "kr": "Quanto custa? — São dois euros o quilo.", "n": "", "star": false}, {"t": "Compras", "es": "Quería medio kilo de tomates, por favor.", "kr": "Queria meio quilo de tomate, por favor.", "n": "", "star": false}, {"t": "Compras", "es": "¿Me da una bolsa, por favor?", "kr": "Pode dar-me um saco, por favor?", "n": "saco = bolsa", "star": false}, {"t": "Compras", "es": "¿Puedo pagar con tarjeta?", "kr": "Posso pagar com cartão?", "n": "", "star": false}, {"t": "Compras", "es": "¿Dónde está la caja?", "kr": "Onde é a caixa?", "n": "", "star": false}, {"t": "Compras", "es": "Las naranjas, las compro en el mercado.", "kr": "As laranjas, compro-as no mercado.", "n": "", "star": false}, {"t": "Compras", "es": "Esta camisa me queda pequeña.", "kr": "Esta camisa fica-me pequena.", "n": "ficar = quedar (ropa)", "star": false}, {"t": "Compras", "es": "¿Tiene una talla más grande?", "kr": "Tem um tamanho acima?", "n": "", "star": false}, {"t": "Compras", "es": "Solo estoy mirando, gracias.", "kr": "Estou só a ver, obrigado.", "n": "Un hombre dice «obrigado»; una mujer, «obrigada».", "star": false}, {"t": "Compras", "es": "La farmacia está cerrada hasta las tres.", "kr": "A farmácia está fechada até às três.", "n": "", "star": false}, {"t": "Compras", "es": "El panadero vende pan muy bueno.", "kr": "O padeiro vende pão muito bom.", "n": "", "star": false}, {"t": "Compras", "es": "No te olvides de comprar leche.", "kr": "Não te esqueças de comprar leite.", "n": "", "star": false}, {"t": "Compras", "es": "Compra pan y trae el periódico.", "kr": "Compra pão e traz o jornal.", "n": "Imperativo de «tu».", "star": false}, {"t": "Compras", "es": "No compres nada más, por favor.", "kr": "Não compres mais nada, por favor.", "n": "Imperativo negativo: não compres.", "star": false}, {"t": "Compras", "es": "Es más barato en el supermercado.", "kr": "É mais barato no supermercado.", "n": "", "star": false}, {"t": "Compras", "es": "Es el mercado más bonito de la ciudad.", "kr": "É o mercado mais bonito da cidade.", "n": "", "star": false}, {"t": "Compras", "es": "La pescadería está al lado de la carnicería.", "kr": "A peixaria fica ao lado do talho.", "n": "talho = carnicería", "star": false}, {"t": "Vivir fuera", "es": "Mucha gente emigró en los años sesenta.", "kr": "Muitas pessoas emigraram nos anos sessenta.", "n": "", "star": false}, {"t": "Vivir fuera", "es": "Echo de menos a mi familia.", "kr": "Tenho saudades da minha família.", "n": "ter saudades de = echar de menos", "star": false}, {"t": "Vivir fuera", "es": "Mi hija vive en África desde octubre.", "kr": "A minha filha vive em África desde outubro.", "n": "", "star": false}, {"t": "Vivir fuera", "es": "Al principio fue difícil, pero ahora está contenta.", "kr": "Ao princípio foi difícil, mas agora está contente.", "n": "", "star": false}, {"t": "Vivir fuera", "es": "Es importante que aprendamos idiomas.", "kr": "É importante aprendermos línguas.", "n": "Infinitivo personal: aprendermos = que aprendamos.", "star": false}, {"t": "Vivir fuera", "es": "Antes de salir, llámame.", "kr": "Antes de saíres, liga-me.", "n": "saíres = (tú) salgas · ligar = llamar por teléfono", "star": false}, {"t": "Vivir fuera", "es": "Os doy mi número para que me llaméis.", "kr": "Dou-vos o meu número para me ligarem.", "n": "", "star": false}, {"t": "Vivir fuera", "es": "La casa fue construida en 1950.", "kr": "A casa foi construída em 1950.", "n": "Voz pasiva: ser + participio.", "star": false}, {"t": "Vivir fuera", "es": "El libro fue escrito por Saramago.", "kr": "O livro foi escrito por Saramago.", "n": "", "star": false}, {"t": "Vivir fuera", "es": "La carta fue enviada ayer.", "kr": "A carta foi enviada ontem.", "n": "", "star": false}, {"t": "Vivir fuera", "es": "Vivir en el campo es más tranquilo.", "kr": "Viver no campo é mais tranquilo.", "n": "", "star": false}, {"t": "Vivir fuera", "es": "La vida en la ciudad es más cara.", "kr": "A vida na cidade é mais cara.", "n": "", "star": false}, {"t": "Vivir fuera", "es": "Me mudé a Valencia hace muchos años.", "kr": "Mudei-me para Valência há muitos anos.", "n": "mudar-se = mudarse", "star": false}, {"t": "Vivir fuera", "es": "¿Qué es lo que más echas de menos?", "kr": "Do que é que tens mais saudades?", "n": "", "star": false}, {"t": "Vivir fuera", "es": "Me gustaría vivir unos meses en Portugal.", "kr": "Gostava de viver uns meses em Portugal.", "n": "", "star": false}, {"t": "Día a día", "es": "Buenos días, ¿qué tal?", "kr": "Bom dia, tudo bem?", "n": "", "star": false}, {"t": "Día a día", "es": "Muy bien, ¿y tú?", "kr": "Tudo bem, e tu?", "n": "", "star": false}, {"t": "Día a día", "es": "Un café solo y un pastel de nata, por favor.", "kr": "Uma bica e um pastel de nata, por favor.", "n": "En Lisboa, «uma bica» = un café solo. En el resto, «um café».", "star": false}, {"t": "Día a día", "es": "Un café con leche en vaso, por favor.", "kr": "Um galão, por favor.", "n": "galão = café con mucha leche en vaso", "star": false}, {"t": "Día a día", "es": "La cuenta, por favor.", "kr": "A conta, se faz favor.", "n": "se faz favor = por favor (muy portugués)", "star": false}, {"t": "Día a día", "es": "¿Dónde está el baño?", "kr": "Onde é a casa de banho?", "n": "casa de banho = baño (en Portugal)", "star": false}, {"t": "Día a día", "es": "¿Dónde está la parada del autobús?", "kr": "Onde é a paragem do autocarro?", "n": "autocarro = autobús · paragem = parada", "star": false}, {"t": "Día a día", "es": "Quería un billete para Oporto.", "kr": "Queria um bilhete para o Porto.", "n": "", "star": false}, {"t": "Día a día", "es": "¿A qué hora sale el tren?", "kr": "A que horas parte o comboio?", "n": "comboio = tren", "star": false}, {"t": "Día a día", "es": "Perdone, ¿puede hablar más despacio?", "kr": "Desculpe, pode falar mais devagar?", "n": "devagar = despacio", "star": false}, {"t": "Día a día", "es": "No he entendido. ¿Puede repetir?", "kr": "Não percebi. Pode repetir?", "n": "perceber = entender (en Portugal)", "star": false}, {"t": "Día a día", "es": "¿Cómo se dice esto en portugués?", "kr": "Como se diz isto em português?", "n": "", "star": false}, {"t": "Día a día", "es": "Estoy aprendiendo portugués.", "kr": "Estou a aprender português.", "n": "estar a + infinitivo: así se dice en Portugal.", "star": false}, {"t": "Día a día", "es": "¿Qué estás haciendo? — Estoy comiendo.", "kr": "O que estás a fazer? — Estou a almoçar.", "n": "almoçar = comer al mediodía", "star": false}, {"t": "Día a día", "es": "El desayuno es a las ocho.", "kr": "O pequeno-almoço é às oito.", "n": "pequeno-almoço = desayuno", "star": false}, {"t": "Día a día", "es": "Hasta luego. — Hasta mañana.", "kr": "Até logo. — Até amanhã.", "n": "", "star": false}, {"t": "Día a día", "es": "Muchas gracias. — De nada.", "kr": "Muito obrigado. — De nada.", "n": "", "star": false}, {"t": "Día a día", "es": "Perdone, ¿la calle Augusta?", "kr": "Desculpe, a Rua Augusta?", "n": "", "star": false}, {"t": "Día a día", "es": "Siga recto y gire a la derecha.", "kr": "Siga em frente e vire à direita.", "n": "em frente = recto", "star": false}, {"t": "Día a día", "es": "Tengo hambre. ¿Vamos a comer?", "kr": "Tenho fome. Vamos almoçar?", "n": "", "star": false}, {"t": "Día a día", "es": "¡Qué rico está esto!", "kr": "Isto está delicioso!", "n": "", "star": false}, {"t": "Día a día", "es": "Voy a llamar a mi hija.", "kr": "Vou ligar à minha filha.", "n": "ligar a = llamar por teléfono", "star": false}, {"t": "Día a día", "es": "¿A qué hora quedamos?", "kr": "A que horas combinamos?", "n": "combinar = quedar", "star": false}, {"t": "Día a día", "es": "Quedamos a las seis en el café.", "kr": "Combinamos às seis no café.", "n": "", "star": false}, {"t": "Día a día", "es": "Lo siento, llego tarde.", "kr": "Desculpa, estou atrasado.", "n": "", "star": false}, {"t": "Día a día", "es": "No pasa nada.", "kr": "Não faz mal.", "n": "", "star": false}, {"t": "Día a día", "es": "¡Qué bien! — ¡Genial!", "kr": "Que bom! — Fixe!", "n": "fixe = guay (informal, en Portugal)", "star": false}, {"t": "Día a día", "es": "Voy a dar una vuelta.", "kr": "Vou dar uma volta.", "n": "", "star": false}, {"t": "Día a día", "es": "¿Te apetece un vino?", "kr": "Apetece-te um vinho?", "n": "", "star": false}, {"t": "Día a día", "es": "Hoy estoy muy cansado.", "kr": "Hoje estou muito cansado.", "n": "", "star": false}];
+const TODAY = (()=>{ const d=new Date(), n=Math.floor((d-d.getTimezoneOffset()*60000)/864e5); const c=CARDS[(n*37)%CARDS.length]; return {d:d.getDate()+"/"+(d.getMonth()+1), kr:c.kr, es:c.es}; })();
+let ANSWERS = [];
+const REPO = "";
+const DICT = [];
+const SCENES = [
+ {id:"cafe", e:"☕", title:"En la cafetería", who:"Empregado", desc:"Pedir un café y pagar", steps:[
+  {npc:"Bom dia! O que deseja?", es:"¡Buenos días! ¿Qué desea?"},
+  {you:"Pide un café solo y un pastel de nata.", kr:"Uma bica e um pastel de nata, por favor.", es:"Un café solo y un pastel de nata, por favor."},
+  {npc:"Mais alguma coisa?", es:"¿Algo más?"},
+  {you:"Pide también un vaso de agua.", kr:"Sim, um copo de água, se faz favor.", es:"Sí, un vaso de agua, por favor."},
+  {npc:"Com certeza. É para levar ou para comer aqui?", es:"Claro. ¿Es para llevar o para tomar aquí?"},
+  {you:"Dile que es para tomar aquí.", kr:"É para comer aqui.", es:"Es para tomar aquí."},
+  {npc:"Aqui tem. São três euros e vinte.", es:"Aquí tiene. Son tres euros con veinte."},
+  {you:"Pregunta si puedes pagar con tarjeta.", kr:"Posso pagar com cartão?", es:"¿Puedo pagar con tarjeta?"},
+  {npc:"Pode, sim. Obrigado e bom dia!", es:"Sí, puede. ¡Gracias y buenos días!"}
+ ]},
+ {id:"conhecer", e:"🤝", title:"Conocer a alguien", who:"Sara", desc:"Presentarse en clase", steps:[
+  {npc:"Olá! Como te chamas?", es:"¡Hola! ¿Cómo te llamas?"},
+  {you:"Dile tu nombre.", kr:"Chamo-me Rafael. E tu?", es:"Me llamo Rafael. ¿Y tú?"},
+  {npc:"Eu sou a Sara. De onde és?", es:"Yo soy Sara. ¿De dónde eres?"},
+  {you:"Dile que eres español, de Valencia.", kr:"Sou espanhol, de Valência.", es:"Soy español, de Valencia."},
+  {npc:"E porque estudas português?", es:"¿Y por qué estudias portugués?"},
+  {you:"Porque te gusta mucho Portugal.", kr:"Porque gosto muito de Portugal.", es:"Porque me gusta mucho Portugal."},
+  {npc:"Que bom! Já foste a Lisboa?", es:"¡Qué bien! ¿Ya has estado en Lisboa?"},
+  {you:"Dile que sí, el año pasado.", kr:"Sim, fui a Lisboa no ano passado.", es:"Sí, fui a Lisboa el año pasado."},
+  {npc:"Muito prazer, Rafael!", es:"¡Encantada, Rafael!"}
+ ]},
+ {id:"ferias", e:"🏖️", title:"Contar las vacaciones", who:"Diogo", desc:"Hablar del pasado (pretérito perfeito)", steps:[
+  {npc:"Então, como foram as férias?", es:"Bueno, ¿qué tal las vacaciones?"},
+  {you:"Dile que fueron estupendas.", kr:"Foram ótimas, obrigado!", es:"¡Estupendas, gracias!"},
+  {npc:"Para onde foste?", es:"¿Adónde fuiste?"},
+  {you:"Fuiste al Algarve con tu mujer.", kr:"Fui ao Algarve com a minha mulher.", es:"Fui al Algarve con mi mujer."},
+  {npc:"Quanto tempo ficaram lá?", es:"¿Cuánto tiempo os quedasteis allí?"},
+  {you:"Dos semanas.", kr:"Ficámos lá duas semanas.", es:"Nos quedamos dos semanas."},
+  {npc:"E o que fizeram?", es:"¿Y qué hicisteis?"},
+  {you:"Fuisteis a la playa y comisteis mucho pescado.", kr:"Fomos à praia e comemos muito peixe.", es:"Fuimos a la playa y comimos mucho pescado."},
+  {npc:"Que inveja! Eu ainda não saí de Portugal este ano.", es:"¡Qué envidia! Yo todavía no he salido de Portugal este año."}
+ ]},
+ {id:"infancia", e:"🧒", title:"Cuando era pequeño", who:"Inês", desc:"Recuerdos (imperfeito)", steps:[
+  {npc:"Onde moravas quando eras pequeno?", es:"¿Dónde vivías cuando eras pequeño?"},
+  {you:"Vivías en un pueblo.", kr:"Morava numa aldeia perto de Valência.", es:"Vivía en un pueblo cerca de Valencia."},
+  {npc:"E como era a tua escola?", es:"¿Y cómo era tu escuela?"},
+  {you:"Era pequeña y tenía un patio grande.", kr:"Era pequena e tinha um recreio grande.", es:"Era pequeña y tenía un patio grande."},
+  {npc:"O que faziam nos tempos livres?", es:"¿Qué hacíais en el tiempo libre?"},
+  {you:"Jugabais en la calle.", kr:"Brincávamos na rua até tarde.", es:"Jugábamos en la calle hasta tarde."},
+  {npc:"Não havia televisão?", es:"¿No había televisión?"},
+  {you:"Sí, pero en blanco y negro.", kr:"Havia, mas era a preto e branco.", es:"Había, pero era en blanco y negro."},
+  {npc:"Que giro! Outros tempos...", es:"¡Qué curioso! Otros tiempos..."}
+ ]},
+ {id:"mercado", e:"🍅", title:"En el mercado", who:"Dona Rosa", desc:"Comprar fruta y verdura", steps:[
+  {npc:"Bom dia! Diga, faz favor.", es:"¡Buenos días! Dígame."},
+  {you:"Pide medio kilo de tomates.", kr:"Queria meio quilo de tomate, por favor.", es:"Quería medio kilo de tomates, por favor."},
+  {npc:"Aqui está. Mais alguma coisa?", es:"Aquí tiene. ¿Algo más?"},
+  {you:"Pregunta cuánto cuestan las naranjas.", kr:"Quanto custam as laranjas?", es:"¿Cuánto cuestan las naranjas?"},
+  {npc:"Um euro e meio o quilo. São do Algarve!", es:"Un euro y medio el kilo. ¡Son del Algarve!"},
+  {you:"Pide dos kilos.", kr:"Então quero dois quilos.", es:"Entonces quiero dos kilos."},
+  {npc:"Quer um saco?", es:"¿Quiere una bolsa?"},
+  {you:"No, traes tu bolsa.", kr:"Não, obrigado. Trouxe o meu saco.", es:"No, gracias. He traído mi bolsa."},
+  {npc:"Muito bem! São quatro euros e cinquenta.", es:"¡Muy bien! Son cuatro euros con cincuenta."}
+ ]},
+ {id:"comboio", e:"🚆", title:"Comprar un billete de tren", who:"Bilheteira", desc:"Viajar de Lisboa a Oporto", steps:[
+  {npc:"Boa tarde. Em que posso ajudar?", es:"Buenas tardes. ¿En qué puedo ayudarle?"},
+  {you:"Pide un billete para Oporto.", kr:"Queria um bilhete para o Porto, por favor.", es:"Quería un billete para Oporto, por favor."},
+  {npc:"Só ida ou ida e volta?", es:"¿Solo ida o ida y vuelta?"},
+  {you:"Ida y vuelta.", kr:"Ida e volta.", es:"Ida y vuelta."},
+  {npc:"Para hoje?", es:"¿Para hoy?"},
+  {you:"Sí. Pregunta a qué hora sale el próximo tren.", kr:"Sim. A que horas parte o próximo comboio?", es:"Sí. ¿A qué hora sale el próximo tren?"},
+  {npc:"Às 16h30, da linha 4.", es:"A las 16:30, de la vía 4."},
+  {you:"Pide que lo repita más despacio.", kr:"Desculpe, pode repetir mais devagar?", es:"Perdone, ¿puede repetirlo más despacio?"},
+  {npc:"Claro: às quatro e meia, linha quatro.", es:"Claro: a las cuatro y media, vía cuatro."}
+ ]},
+ {id:"restaurante", e:"🐟", title:"En el restaurante", who:"Empregada", desc:"Pedir la comida y la cuenta", steps:[
+  {npc:"Boa noite! Mesa para quantas pessoas?", es:"¡Buenas noches! ¿Mesa para cuántas personas?"},
+  {you:"Para dos.", kr:"Para duas pessoas, por favor.", es:"Para dos personas, por favor."},
+  {npc:"Já escolheram?", es:"¿Ya han elegido?"},
+  {you:"Pregunta qué recomienda.", kr:"O que é que recomenda?", es:"¿Qué recomienda?"},
+  {npc:"O bacalhau à Brás está muito bom hoje.", es:"El bacalao a la Brás está muy bueno hoy."},
+  {you:"Pide dos bacalaos y una jarra de vino tinto.", kr:"Então dois bacalhaus e um jarro de vinho tinto.", es:"Entonces dos bacalaos y una jarra de vino tinto."},
+  {npc:"E para sobremesa?", es:"¿Y de postre?"},
+  {you:"Nada, pide la cuenta.", kr:"Nada, obrigado. A conta, se faz favor.", es:"Nada, gracias. La cuenta, por favor."},
+  {npc:"Com certeza. Volto já.", es:"Por supuesto. Ahora vuelvo."}
+ ]},
+ {id:"opiniao", e:"📰", title:"Comentar una noticia", who:"Miguel", desc:"Dar tu opinión", steps:[
+  {npc:"Viste a notícia sobre o preço das casas?", es:"¿Has visto la noticia sobre el precio de las casas?"},
+  {you:"Dile que sí, que la leíste ayer.", kr:"Vi, li ontem no jornal.", es:"Sí, la leí ayer en el periódico."},
+  {npc:"O que achas?", es:"¿Qué opinas?"},
+  {you:"En tu opinión, es un problema grave.", kr:"Na minha opinião, é um problema grave.", es:"En mi opinión, es un problema grave."},
+  {npc:"Eu acho que o governo devia fazer mais.", es:"Yo creo que el gobierno debería hacer más."},
+  {you:"Dile que estás de acuerdo.", kr:"Concordo contigo.", es:"Estoy de acuerdo contigo."},
+  {npc:"Mas por outro lado, há mais turistas e mais trabalho.", es:"Pero por otro lado, hay más turistas y más trabajo."},
+  {you:"Sí, pero además de caro es difícil encontrar casa.", kr:"Sim, mas além de caro, é difícil encontrar casa.", es:"Sí, pero además de caro, es difícil encontrar casa."},
+  {npc:"Tens razão.", es:"Tienes razón."}
+ ]},
+ {id:"tempo", e:"🌦️", title:"Planear una caminata", who:"João", desc:"El tiempo y el deporte", steps:[
+  {npc:"Vamos fazer um trilho no sábado?", es:"¿Hacemos una ruta el sábado?"},
+  {you:"Pregunta qué tiempo va a hacer.", kr:"Como vai estar o tempo?", es:"¿Qué tiempo va a hacer?"},
+  {npc:"Dizem que vai estar sol, mas algum vento.", es:"Dicen que va a hacer sol, pero algo de viento."},
+  {you:"Dile que perfecto, que te apetece mucho.", kr:"Perfeito! Apetece-me muito.", es:"¡Perfecto! Me apetece mucho."},
+  {npc:"A que horas combinamos?", es:"¿A qué hora quedamos?"},
+  {you:"A las ocho, en la estación.", kr:"Às oito, na estação.", es:"A las ocho, en la estación."},
+  {npc:"Não te esqueças de trazer água!", es:"¡No te olvides de traer agua!"},
+  {you:"Dile que no se preocupe.", kr:"Não te preocupes!", es:"¡No te preocupes!"},
+  {npc:"Até sábado!", es:"¡Hasta el sábado!"}
+ ]},
+ {id:"saudades", e:"✈️", title:"Hablar de tu hija", who:"Teresa", desc:"Vivir fuera, echar de menos", steps:[
+  {npc:"A tua filha ainda está fora?", es:"¿Tu hija sigue fuera?"},
+  {you:"Sí, vive en África desde octubre.", kr:"Sim, vive em África desde outubro.", es:"Sí, vive en África desde octubre."},
+  {npc:"E como está ela?", es:"¿Y cómo está?"},
+  {you:"Al principio fue difícil, pero ahora está contenta.", kr:"Ao princípio foi difícil, mas agora está contente.", es:"Al principio fue difícil, pero ahora está contenta."},
+  {npc:"Deves ter muitas saudades.", es:"Debes de echarla mucho de menos."},
+  {you:"Sí, la echas mucho de menos.", kr:"Tenho, tenho muitas saudades dela.", es:"Sí, la echo mucho de menos."},
+  {npc:"Falam muitas vezes?", es:"¿Habláis a menudo?"},
+  {you:"Habláis todos los días por WhatsApp.", kr:"Falamos todos os dias pelo WhatsApp.", es:"Hablamos todos los días por WhatsApp."},
+  {npc:"Ainda bem!", es:"¡Menos mal!"}
+ ]}
+];
+
+const TIEMPOS_FORMS={}, TIEMPOS=[];
+const CHAT = [
+  ["m', m", "n'", "yo (m'xta = n' sta)"],["xta, sta","sta","estar"],["k","ki / ku","que, con"],["ca","ka","no"],
+  ["bim","bin","venir"],["bay","bai","ir"],["buna","bu na","tú vas a / estás"],["nona","no na","nosotros vamos a"],
+  ["mna, m'na","n' na","yo voy a / estoy"],["papya","papia","hablar"],["tem","ten","tener (que)"],["fx","fixe","guay"],
+  ["bwe","bwe","muy"],["yha","ya","sí"],["cau, kau","kau","lugar"],["de","di","de"],["d","di","de"],["amanhã","amanha","mañana"],
+  ["aos","aos","hoy"],["perrau","perau","esperarte"]
+];
+const RULES = []; const RULES_KR = [
+  [/\bm'?xta\b/gi,"n' sta"],[/\bxta\b/gi,"sta"],[/\bm'?na\b/gi,"n' na"],[/\bm'(?=\s*[a-z])/gi,"n' "],
+  [/\bbuna\b/gi,"bu na"],[/\bnona\b/gi,"no na"],[/\bica\b/gi,"i ka"],[/\bca\b/gi,"ka"],
+  [/\bk\b/gi,"ki"],[/\bd\b/gi,"di"],[/\bbim\b/gi,"bin"],[/\bbay\b/gi,"bai"],[/\bpapya\b/gi,"papia"],
+  [/\btem\b/gi,"ten"],[/\bfx\b/gi,"fixe"],[/\byha\b/gi,"ya"],[/\bcau\b/gi,"kau"],
+  [/\bde\b/gi,"di"],[/\bamanhã\b/gi,"amanha"],[/\bperrau\b/gi,"perau"],[/\bbem\b/gi,"ben"]
+];
+const GRAM = ["o","a","os","as","um","uma","de","do","da","no","na","em","ao","à","para","por","pelo","com","que","não","já","ainda","me","te","se","lhe","muito","mais","é","está","foi","era","tem","há","estou","tenho"];
+const STEP = [0,1,2,4,7,15,30];   // días hasta repasar según nivel
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’‘`´]/g,"'")
+  .replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick = (a,n) => shuffle(a).slice(0,n);
+const today = () => { const d=new Date(); return Math.floor((d - d.getTimezoneOffset()*60000)/86400000); };
+const words = s => s.replace(/[—·]/g," ").split(/\s+/).map(w=>w.replace(/^[¿¡"(]+|[.,!?:;")]+$/g,"")).filter(Boolean);
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+
+/* ---------- guardado ---------- */
+const KEY="portugues-app-v1";
+let S;
+try{ S = JSON.parse(localStorage.getItem(KEY)) }catch(e){}
+S = Object.assign({xp:0,days:{},cards:{},streak:0,last:null,lessons:0,ok:0,bad:0}, S||{});
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} cloudSoon(); }
+/* ---------- copia en la nube (Supabase) ---------- */
+const SB_URL = "", SB_KEY = "", SB_ROW = "elena";
+let cloudT=null, cloudOk=null;
+function cloudSoon(){ if(!SB_URL) return; clearTimeout(cloudT); cloudT=setTimeout(cloudPush,3000); }
+async function cloudPush(){ if(!SB_URL||!navigator.onLine) return;
+  try{ const r=await fetch(SB_URL+"/rest/v1/progreso",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},
+    body:JSON.stringify({id:SB_ROW,data:S,updated_at:new Date().toISOString()})}); if(r.ok){ cloudOk=new Date(); cloudLabel(); } }catch(e){} }
+async function cloudPull(){ if(!SB_URL||!navigator.onLine) return;
+  try{ const r=await fetch(SB_URL+"/rest/v1/progreso?id=eq."+SB_ROW+"&select=data",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});
+    if(!r.ok) return; const rows=await r.json(); const remote=rows[0]&&rows[0].data;
+    if(remote && (remote.xp||0) > (S.xp||0)){ S=Object.assign(S,remote); try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} toast("Progreso recuperado de la nube ☁️"); if(!$("s-home").hidden) home(); }
+    else cloudPush(); }catch(e){} }
+function cloudLabel(){ const el=document.getElementById("cloud"); if(!el) return; el.textContent = !SB_URL? "" : cloudOk? `☁️ Copia en la nube: ${cloudOk.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}` : "☁️ Copia en la nube activada (se guarda con internet)"; }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") cloudPush(); });
+window.addEventListener("online",cloudPull);
+if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+const st = c => S.cards[c.kr] || (S.cards[c.kr] = {l:0,due:0,ok:0,bad:0,seen:0});
+const known = () => CARDS.filter(c=>(S.cards[c.kr]||{}).l>=3).length;
+function addXP(n){ const t=today(); S.xp+=n; S.days[t]=(S.days[t]||0)+n; }
+function bumpStreak(){
+  const t=today(); if(S.last===t) return;
+  S.streak = (S.last===t-1) ? S.streak+1 : 1; S.last=t;
+}
+function curStreak(){ const t=today(); return (S.last===t||S.last===t-1)?S.streak:0; }
+
+/* ---------- sonido ---------- */
+let AC;
+function beep(ok){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const notes = ok?[660,880]:[300,220];
+  notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,AC.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.18,AC.currentTime+i*.09+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.09+.18);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.09);o.stop(AC.currentTime+i*.09+.2)});
+}catch(e){} }
+
+/* ---------- navegación ---------- */
+const SCREENS=["home","lesson","end","topics","cards","chat","prog","list","convs","conv","gram","tr","verb","vdet"];
+function show(s){ SCREENS.forEach(x=>$("s-"+x).hidden = x!==s); window.scrollTo(0,0); if(s==="home") home(); }
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>show("home"));
+
+function home(){
+  const t=today(), h=new Date().getHours();
+  $("hello").textContent = h<12?"Bom dia! Tudo bem?":h<20?"Boa tarde! Tudo bem?":"Boa noite! Tudo bem?";
+  $("st-streak").textContent=curStreak(); $("st-xp").textContent=S.xp; $("st-known").textContent=known()+"/"+CARDS.length;
+  const g=Math.min(S.days[t]||0,50); $("goal-txt").textContent=g+"/50"; $("goal-bar").style.width=(g*2)+"%";
+  const due = CARDS.filter(c=>{const x=S.cards[c.kr];return x&&x.seen&&x.due<=t}).length;
+  const fresh = CARDS.filter(c=>!(S.cards[c.kr]||{}).seen).length;
+  $("lesson-sub").textContent = (due?due+" por repasar · ":"") + (fresh?fresh+" frases nuevas":"todo visto, ¡a repasar!");
+  const hard = hardCards().length; $("rev-sub").textContent = hard? hard+" frases con fallos":"Aún sin fallos";
+  $("list-sub").textContent = CARDS.length+" frases";
+  $("bk-banner").hidden = !((S.xp||0)>0 && Date.now()-(S.lastBackup||0) > 7*86400000);
+  if(TODAY){ $("today-date").textContent=TODAY.d; $("today-kr").textContent=TODAY.kr; $("today-es").textContent=TODAY.es; } else $("today-card").hidden=true;
+  const dn=SCENES.filter(s=>(S.scenes||{})[s.id]).length; $("conv-sub").textContent = dn? `${dn}/${SCENES.length} hechas` : `${SCENES.length} situaciones`;
+}
+function hardCards(){ return CARDS.filter(c=>{const x=S.cards[c.kr];return x&&x.bad>0&&x.l<4})
+  .sort((a,b)=>(st(b).bad-st(b).ok)-(st(a).bad-st(a).ok)); }
+
+/* ---------- construir lección ---------- */
+function chooseCards(pool, n){
+  const t=today();
+  const due = shuffle(pool.filter(c=>{const x=S.cards[c.kr];return x&&x.seen&&x.due<=t})).sort((a,b)=>st(a).l-st(b).l);
+  const fresh = pool.filter(c=>!(S.cards[c.kr]||{}).seen);
+  const rest = shuffle(pool.filter(c=>{const x=S.cards[c.kr];return x&&x.seen&&x.due>t})).sort((a,b)=>st(a).l-st(b).l);
+  const out=[]; const nNew = due.length>=n-2 ? 2 : 3;
+  out.push(...fresh.slice(0,nNew));
+  for(const c of due){ if(out.length>=n) break; out.push(c); }
+  for(const c of fresh.slice(nNew)){ if(out.length>=n) break; out.push(c); }
+  for(const c of rest){ if(out.length>=n) break; out.push(c); }
+  return out;
+}
+function makeEx(c, pool){
+  const x=st(c), n=words(c.kr).length;
+  if(!x.seen) return {type:"intro",c};
+  const opts=[];
+  if(x.l<=1){ opts.push("choiceKr","choiceEs"); if(n<=11) opts.push("tiles","tiles"); if(gapOk(c)) opts.push("gap"); }
+  else if(x.l<=3){ if(n<=11) opts.push("tiles","tiles","tiles"); if(gapOk(c)) opts.push("gap"); opts.push("choiceKr"); }
+  else { if(n<=11) opts.push("tiles","tiles"); if(n<=6) opts.push("write","write"); if(gapOk(c)) opts.push("gap"); opts.push("choiceEs"); }
+  return {type:pick(opts,1)[0],c};
+}
+function gapOk(c){ return words(c.kr).some(w=>GRAM.includes(w.toLowerCase())); }
+let L=null;
+function startLesson(pool, title){
+  pool = pool && pool.length ? pool : CARDS;
+  const cs = chooseCards(pool, 8);
+  let ex=[];
+  cs.forEach(c=>{ const e=makeEx(c,pool); ex.push(e); if(e.type==="intro") ex.push({type: words(c.kr).length<=8?"tiles":"choiceKr",c,afterIntro:true}); });
+  // ejercicio de parejas
+  const short = shuffle(pool.filter(c=>c.kr.length<=34 && c.es.length<=44));
+  const seenShort = short.filter(c=>(S.cards[c.kr]||{}).seen || cs.includes(c));
+  if(seenShort.length>=4) ex.splice(Math.min(ex.length,5),0,{type:"pairs",set:seenShort.slice(0,4)});
+  ex = ex.slice(0,12);
+  L={ex,i:0,ok:0,bad:0,xp:0,pool,retry:[],title};
+  show("lesson"); render();
+}
+$("b-lesson").onclick=()=>startLesson(CARDS);
+function startOrder(){
+  const ok = CARDS.filter(c=>{const n=words(c.kr).length; return n>=3 && n<=13;});
+  const seen = shuffle(ok.filter(c=>(S.cards[c.kr]||{}).seen)).sort((a,b)=>st(a).l-st(b).l);
+  const pool = [...seen.slice(0,6), ...shuffle(ok.filter(c=>!seen.includes(c)))].slice(0,10);
+  const ex = shuffle(pool).map(c=>({type:"tiles",c}));
+  L={ex,i:0,ok:0,bad:0,xp:0,pool,retry:[],order:true};
+  show("lesson"); render();
+}
+$("b-order").onclick=startOrder;
+$("e-more").onclick=()=>{ if(L&&L.verbs){ const tt=L.tiempos; startVerbPractice(L.verbs); L.tiempos=tt; return; } if(L&&L.order) return startOrder(); if(L&&L.gram) return startGram(GR.find(g=>g.id===L.gram)); startLesson(L&&L.pool||CARDS); };
+$("e-home").onclick=()=>show("home");
+$("b-review").onclick=()=>{ const h=hardCards(); if(h.length<3){toast("Todavía no hay fallos suficientes. ¡Haz una lección!");return;}
+  h.forEach(c=>st(c).due=0); startLesson(h.slice(0,10)); };
+$("l-close").onclick=()=>{ save(); show("home"); };
+
+/* ---------- pintar ejercicio ---------- */
+let answer=null, checked=false;
+function setCheck(enabled, label){ const b=$("l-check"); b.disabled=!enabled; b.textContent=label||"Comprobar"; b.className="check"; }
+function render(){
+  checked=false; answer=null; $("l-fb").innerHTML="";
+  $("l-bar").style.width = (L.i/(L.ex.length+L.retry.length||1)*100)+"%";
+  const e=L.ex[L.i], b=$("l-body"); b.className=""; void b.offsetWidth; b.className="pop";
+  setCheck(false);
+  const c=e.c;
+  if(e.type==="intro"){
+    b.innerHTML=`<div class="kind">✨ Frase nueva</div>
+      <div class="fc"><div class="es">${esc(c.es)}</div><div class="kr">${esc(c.kr)}</div>
+      ${c.n?`<div class="note">${esc(c.n)}</div>`:""}${c.star?`<div class="note"></div>`:""}</div>
+      <p class="muted small">Léela en voz alta un par de veces. Ahora te la pregunto.</p>`;
+    setCheck(true,"¡Entendido!"); answer="intro"; return;
+  }
+  if(e.type==="choiceKr"||e.type==="choiceEs"){
+    const toKr = e.type==="choiceKr";
+    const field = toKr?"kr":"es";
+    let base = L.pool.filter(o=>o!==c && o[field]!==c[field]);
+    if(base.length<3) base = CARDS.filter(o=>o!==c && o[field]!==c[field]);
+    const others = pick(base,3);
+    const opts = shuffle([c,...others]);
+    b.innerHTML=`<div class="kind">${toKr?"¿Cómo se dice en portugués?":"¿Qué significa?"}</div>
+      <div class="prompt ${toKr?"":"kr"}">${esc(toKr?c.es:c.kr)}</div>
+      <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o[field])}</button>`).join("")}</div>`;
+    b.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{ if(checked)return;
+      b.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); btn.classList.add("sel");
+      answer = opts[+btn.dataset.i]===c; e._btn=btn; e._right=b.querySelectorAll(".opt")[opts.indexOf(c)]; setCheck(true); });
+    return;
+  }
+  if(e.type==="tiempo"){
+    const it=e.it, from=TIEMPOS_FORMS[e.from], to=TIEMPOS_FORMS[e.to];
+    const src=from.mk(it.s,it.v,it.c).trim(), target=to.mk(it.s,it.v,it.c).trim().split(/\s+/);
+    const pool=["na","ta","ka",it.v,it.v+"ba"].filter(w=>!target.includes(w));
+    const bank=shuffle([...target,...pick(pool,Math.min(3,pool.length))].map((w,i)=>({w,i}))); const chosen=[];
+    e.c={kr:target.join(" ").replace(/^./,m=>m.toUpperCase())+".", es:it.es[e.to], t:"Tiempos"}; const dot=it.verb?"":".";
+    b.innerHTML=`<div class="kind">⏱️ Cambia el tiempo</div>
+      <div class="fc" style="text-align:left;padding:12px 14px;margin-bottom:12px"><div class="small muted">${esc(from.lab)}</div><div class="kr" style="font-size:20px">${esc(src.replace(/^./,m=>m.toUpperCase()))}${dot}</div><div class="small muted">${esc(it.es[e.from])}</div></div>
+      <div class="prompt" style="font-size:19px">→ ${esc(to.lab)}<br><span class="muted" style="font-weight:500;font-size:16px">«${esc(it.es[e.to])}»</span></div>
+      <div class="answer" id="ans"></div><div class="bank" id="bank"></div>`;
+    const draw=()=>{
+      $("ans").innerHTML=chosen.map((t,k)=>`<button class="w" data-k="${k}">${esc(t.w)}</button>`).join("");
+      $("bank").innerHTML=bank.map(t=>`<button class="w ${chosen.includes(t)?"used":""}" data-i="${t.i}">${esc(t.w)}</button>`).join("");
+      $("ans").querySelectorAll(".w").forEach(x=>x.onclick=()=>{ if(checked)return; chosen.splice(+x.dataset.k,1); draw(); });
+      $("bank").querySelectorAll(".w").forEach(x=>x.onclick=()=>{ if(checked)return; const t=bank.find(q=>q.i==x.dataset.i); if(!chosen.includes(t)) chosen.push(t); draw(); });
+      e._mine = chosen.map(t=>t.w).join(" ");
+      answer = chosen.length? chosen.map(t=>t.w).join(" ")===target.join(" ") : null; setCheck(chosen.length>0);
+    }; draw(); return;
+  }
+  if(e.type==="conj"){
+    b.innerHTML=`<div class="kind">📚 Conjuga · ${esc(e.t.lab)}</div><div class="muted" style="margin-bottom:8px">como «${esc(e.t.es)}»</div>
+      <div class="prompt"><span class="kr">${esc(VPRON[e.i][0])} · ${esc(e.v.pt)}</span><br><span class="muted" style="font-weight:500;font-size:16px">${esc(VPRON[e.i][1])} · ${esc(e.v.es[0])}</span></div>
+      <div class="opts">${e.opts.map(o=>`<button class="opt" data-w="${esc(o)}"><span class="kr">${esc(o)}</span></button>`).join("")}</div>`;
+    b.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{ if(checked)return; b.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); btn.classList.add("sel");
+      answer = btn.dataset.w===e.ans; e._btn=btn; e._right=[...b.querySelectorAll(".opt")].find(x=>x.dataset.w===e.ans); setCheck(true); });
+    return;
+  }
+  if(e.type==="explain"){
+    b.innerHTML=`<div class="kind">🧩 ${esc(e.g.t)}</div><div class="fc" style="text-align:left">${e.g.html}</div>`;
+    setCheck(true,"¡A practicar!"); answer="intro"; return;
+  }
+  if(e.type==="gram"){
+    const ws=c.kr.split(" ");
+    const shown = ws.map((x,j)=>j===e.idx?`<span style="display:inline-block;min-width:54px;border-bottom:3px solid var(--brand)" id="gapslot">&nbsp;</span>${esc(e.tail)}`:esc(x)).join(" ");
+    b.innerHTML=`<div class="kind">${esc(e.g.t)} · completa</div><div class="muted" style="margin-bottom:8px">${esc(c.es)}</div>
+      <div class="prompt kr">${shown}</div>
+      <div class="bank">${e.opts.map(o=>`<button class="w" data-w="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    b.querySelectorAll(".w").forEach(btn=>btn.onclick=()=>{ if(checked)return; $("gapslot").textContent=btn.dataset.w;
+      answer = btn.dataset.w===e.ans; setCheck(true); });
+    return;
+  }
+  if(e.type==="gap"){
+    const ws = c.kr.split(" ");
+    const idxs = ws.map((w,i)=>[w,i]).filter(([w])=>GRAM.includes(w.replace(/[.,!?:;]+$/,"").toLowerCase()));
+    const [w,i] = pick(idxs,1)[0]; const clean=w.replace(/[.,!?:;]+$/,""), tail=w.slice(clean.length);
+    const opts = shuffle([clean.toLowerCase(), ...pick(GRAM.filter(g=>g!==clean.toLowerCase()),3)]);
+    const shown = ws.map((x,j)=>j===i?`<span style="display:inline-block;min-width:54px;border-bottom:3px solid var(--brand)" id="gapslot">&nbsp;</span>${esc(tail)}`:esc(x)).join(" ");
+    b.innerHTML=`<div class="kind">Completa el hueco</div><div class="muted" style="margin-bottom:8px">${esc(c.es)}</div>
+      <div class="prompt kr">${shown}</div>
+      <div class="bank">${opts.map(o=>`<button class="w" data-w="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    b.querySelectorAll(".w").forEach(btn=>btn.onclick=()=>{ if(checked)return; $("gapslot").textContent=btn.dataset.w;
+      answer = btn.dataset.w===clean.toLowerCase(); setCheck(true); });
+    return;
+  }
+  if(e.type==="tiles"){
+    const target = words(c.kr).map(w=>w.toLowerCase());
+    const extra = pick(words(pick(CARDS.filter(o=>o!==c),3).map(o=>o.kr).join(" ")).map(w=>w.toLowerCase()).filter(w=>!target.includes(w)),Math.min(3,Math.max(1,12-target.length)));
+    const bank = shuffle([...target,...extra].map((w,i)=>({w,i})));
+    const chosen=[];
+    b.innerHTML=`<div class="kind">Monta la frase en portugués</div><div class="prompt">${esc(c.es)}</div>
+      <div class="answer" id="ans"></div><div class="bank" id="bank"></div>
+      <div style="text-align:center;margin-top:16px"><button class="chip" id="hintb">💡 Pista: siguiente palabra</button></div>`;
+    $("hintb").onclick=()=>{ if(checked)return; let k=0; while(k<chosen.length && norm(chosen[k].w)===norm(target[k])) k++;
+      chosen.splice(k); const t=bank.find(q=>!chosen.includes(q) && norm(q.w)===norm(target[k]||"")); if(t){ chosen.push(t); e.hinted=(e.hinted||0)+1; } draw(); };
+    const draw=()=>{
+      $("ans").innerHTML = chosen.map((t,k)=>`<button class="w" data-k="${k}">${esc(t.w)}</button>`).join("");
+      $("bank").innerHTML = bank.map(t=>`<button class="w ${chosen.includes(t)?"used":""}" data-i="${t.i}">${esc(t.w)}</button>`).join("");
+      $("ans").querySelectorAll(".w").forEach(x=>x.onclick=()=>{ if(checked)return; chosen.splice(+x.dataset.k,1); draw(); });
+      $("bank").querySelectorAll(".w").forEach(x=>x.onclick=()=>{ if(checked)return; const t=bank.find(q=>q.i==x.dataset.i); if(!chosen.includes(t)) chosen.push(t); draw(); });
+      e._mine = chosen.map(t=>t.w).join(" ");
+      answer = chosen.length? norm(chosen.map(t=>t.w).join(" "))===norm(target.join(" ")) : null;
+      setCheck(chosen.length>0);
+    }; draw(); return;
+  }
+  if(e.type==="write"){
+    b.innerHTML=`<div class="kind">Escríbelo en portugués</div><div class="prompt">${esc(c.es)}</div>
+      <textarea id="wr" rows="3" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí…"></textarea>
+      <p class="muted small">Se aceptan pequeños despistes y la forma de chat (m', ka, bim…).</p>`;
+    const wr=$("wr"); wr.oninput=()=>{ setCheck(wr.value.trim().length>0); };
+    setTimeout(()=>wr.focus(),150); return;
+  }
+  if(e.type==="pairs"){
+    const set=e.set, L1=shuffle(set), R=shuffle(set); let sel=null, done=0, miss=0;
+    b.innerHTML=`<div class="kind">Une las parejas</div><div class="pairs" id="pr">
+      ${L1.map((o,k)=>`<button class="opt" data-s="l" data-k="${CARDS.indexOf(o)}">${esc(o.es)}</button>`).join("")}
+      ${R.map((o,k)=>`<button class="opt" data-s="r" data-k="${CARDS.indexOf(o)}" style="font-weight:650;color:var(--brand)">${esc(o.kr)}</button>`).join("")}
+    </div>`;
+    // ordenar en dos columnas: izquierda español, derecha portugués
+    const pr=$("pr"); const ls=[...pr.querySelectorAll('[data-s="l"]')], rs=[...pr.querySelectorAll('[data-s="r"]')];
+    pr.innerHTML=""; for(let k=0;k<ls.length;k++){ pr.appendChild(ls[k]); pr.appendChild(rs[k]); }
+    pr.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+      if(btn.classList.contains("done")) return;
+      if(!sel || sel.dataset.s===btn.dataset.s){ pr.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel")); btn.classList.add("sel"); sel=btn; return; }
+      if(sel.dataset.k===btn.dataset.k){ [sel,btn].forEach(x=>{x.classList.remove("sel");x.classList.add("done")}); beep(true); done++; sel=null;
+        if(done===set.length){ answer = miss<=1; setCheck(true, "Continuar"); checkAnswer(); } }
+      else { miss++; [sel,btn].forEach(x=>{x.classList.add("wrong","shake"); setTimeout(()=>x.classList.remove("wrong","shake","sel"),450)}); sel=null; beep(false); }
+    });
+    return;
+  }
+}
+
+/* ---------- comprobar ---------- */
+function grade(c, ok){
+  const x=st(c); x.seen=1;
+  if(ok){ x.ok++; x.l=Math.min(6,x.l+1); x.due=today()+STEP[x.l]; }
+  else { x.bad++; x.l=Math.max(0,x.l-2); x.due=today(); }
+}
+function checkAnswer(){
+  const e=L.ex[L.i], c=e.c, fb=$("l-fb"), btn=$("l-check");
+  if(e.type==="explain"){ next(); return; }
+  if(e.type==="intro"){ st(c).seen=1; st(c).due=today(); next(); return; }
+  if(e.type==="write"){
+    const v=norm(RULES.reduce((s,[r,t])=>s.replace(r,t),$("wr").value)), t=norm(c.kr);
+    answer = v===t || lev(v,t) <= Math.max(1,Math.floor(t.length*0.12));
+    $("wr").readOnly=true;
+  }
+  checked=true;
+  const ok=!!answer;
+  if(e.type!=="pairs" && e.type!=="tiempo" && e.type!=="conj"){ grade(c,ok); }
+  else if(e.type==="pairs") e.set.forEach(o=>{ const x=st(o); x.seen=1; if(ok){x.ok++; if(x.l<2){x.l++; x.due=today()+STEP[x.l];}} });
+  if(ok){ L.ok++; L.xp+=10; addXP(10); } else { L.bad++; S.bad++; if(e.type!=="pairs") L.retry.push((e.type==="gram"||e.type==="tiempo"||e.type==="conj")?Object.assign({},e):{type: e.type==="write"?"tiles":e.type, c, retry:true}); }
+  if(ok) S.ok++;
+  beep(ok);
+  if(e._btn){ e._btn.classList.add(ok?"right":"wrong"); if(!ok&&e._right) e._right.classList.add("right"); }
+  const showSol = e.type!=="pairs";
+  fb.innerHTML = `<div class="fb ${ok?"ok":"bad"}"><b>${ok?pick(["¡Muy bien!","Muito bem! 💪","¡Perfecto!","Isso mesmo!","¡Genial!"],1)[0]:"Casi… la buena es:"}</b>
+    ${showSol?`<div class="sol">${esc(c.kr)}</div><div class="es">${esc(c.es)}${c.n?" · "+esc(c.n):""}${c.star?" · * montada con piezas del libro":""}</div>`:(ok?"":"Has fallado alguna pareja, repásalas en Tarjetas.")}</div>`;
+  if(showSol){ const d=document.createElement("div"); d.style.margin="-2px 0 10px";
+    d.innerHTML=`<button class="chip" id="duda-b">❓ Tengo una duda</button><div id="duda-box" hidden style="margin-top:8px"><textarea id="duda-t" rows="2" placeholder="¿Qué no entiendes? Ej.: ¿por qué va «me» detrás del verbo?"></textarea><button class="chip" id="duda-s" style="margin-top:6px">Guardar duda</button></div>`;
+    fb.appendChild(d);
+    $("duda-b").onclick=()=>{ $("duda-box").hidden=false; $("duda-t").focus(); };
+    $("duda-s").onclick=()=>{ const q=$("duda-t").value.trim(); S.dudas=S.dudas||[];
+      S.dudas.push({kr:c.kr, es:c.es, mine:e._mine||"", ok, q, t:Date.now(), sent:false}); save();
+      d.innerHTML=`<span class="small muted">✅ Duda guardada. Envíalas desde Mi progreso.</span>`; }; }
+  if(!ok) $("l-body").classList.add("shake");
+  btn.disabled=false; btn.textContent="Continuar"; btn.className="check "+(ok?"ok":"bad");
+  save();
+}
+function next(){
+  L.i++;
+  if(L.i>=L.ex.length && L.retry.length){ L.ex.push(...L.retry.splice(0)); }
+  if(L.i>=L.ex.length) return finish();
+  render();
+}
+$("l-check").onclick=()=>{ if(answer==="intro") return checkAnswer(); if(!checked) checkAnswer(); else next(); };
+
+function finish(){
+  L.xp+=20; addXP(20); bumpStreak(); S.lessons++; if(L.gram){ S.gram=S.gram||{}; S.gram[L.gram]=1; } if(L.tiempos){ S.gram=S.gram||{}; S.gram.tiempos=1; } save();
+  const tot=L.ok+L.bad, acc=tot?Math.round(L.ok/tot*100):100;
+  $("e-xp").textContent="+"+L.xp; $("e-acc").textContent=acc+"%"; $("e-streak").textContent=curStreak();
+  $("e-emoji").textContent = acc>=90?"🏆":acc>=70?"🎉":"💪";
+  $("e-title").textContent = acc>=90?"Muito bem!":acc>=70?"¡Muy bien!":"¡Lección hecha!";
+  $("e-text").textContent = acc>=90?"¡Tu portugués va volando!":acc>=70?"Las que has fallado volverán pronto para repasarlas.":"Lo importante es practicar. Devagar se vai ao longe!";
+  show("end"); confetti();
+}
+function confetti(){ const d=document.createElement("div"); d.className="confetti";
+  const cols=["#da291c","#ffcc29","#046a38","#0b5d33","#e9a23b"];
+  for(let i=0;i<60;i++){ const p=document.createElement("i"); p.style.left=Math.random()*100+"%"; p.style.background=cols[i%5];
+    p.style.animationDelay=Math.random()*.6+"s"; p.style.animationDuration=1.4+Math.random()+"s"; d.appendChild(p); }
+  document.body.appendChild(d); setTimeout(()=>d.remove(),3200); }
+
+/* ---------- temas ---------- */
+const TEMAS=[...new Set(CARDS.map(c=>c.t))];
+$("b-topics").onclick=()=>{
+  $("t-list").innerHTML = TEMAS.map(t=>{ const cs=CARDS.filter(c=>c.t===t), k=cs.filter(c=>(S.cards[c.kr]||{}).l>=3).length;
+    return `<button class="tilebtn" style="width:100%;margin-bottom:10px" data-t="${esc(t)}"><b>${esc(t)}</b>
+      <div class="tbar"><div class="goal"><i style="width:${k/cs.length*100}%"></i></div><span class="small muted">${k}/${cs.length}</span></div></button>`}).join("");
+  $("t-list").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startLesson(CARDS.filter(c=>c.t===b.dataset.t), b.dataset.t));
+  show("topics");
+};
+
+/* ---------- tarjetas ---------- */
+let cDir="es", cTopic="Todas", cCur=null, cFlipped=false;
+function cardNext(){
+  const pool = CARDS.filter(c=>cTopic==="Todas"||c.t===cTopic);
+  const w = pool.map(c=>{const x=S.cards[c.kr]||{l:0}; return 7-Math.min(6,x.l)});
+  let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; while(r>w[i]){r-=w[i];i++}
+  cCur=pool[Math.min(i,pool.length-1)]; cFlipped=false; drawCard();
+}
+function drawCard(){ const c=cCur, front = cDir==="es"?c.es:c.kr, back = cDir==="es"?c.kr:c.es;
+  $("c-card").innerHTML = `<div class="${cDir==="es"?"es":"kr"}" style="font-size:22px;${cDir==="es"?"color:var(--ink)":""}">${esc(front)}</div>
+   ${cFlipped?`<div class="${cDir==="es"?"kr":"es"}" style="margin-top:14px">${esc(back)}</div>${c.n?`<div class="note">${esc(c.n)}</div>`:""}${c.star?`<div class="note">* montada con piezas del libro</div>`:""}`:`<div class="note" style="margin-top:18px">Toca para girar</div>`}`; }
+$("c-card").onclick=()=>{ cFlipped=!cFlipped; drawCard(); };
+$("c-dir").onclick=()=>{ cDir=cDir==="es"?"kr":"es"; $("c-dir").textContent=cDir==="es"?"Español → portugués":"Portugués → español"; cFlipped=false; drawCard(); };
+$("c-topic").onclick=()=>{ const all=["Todas",...TEMAS]; cTopic=all[(all.indexOf(cTopic)+1)%all.length]; $("c-topic").textContent=cTopic; cardNext(); };
+$("c-yes").onclick=()=>{ const x=st(cCur); x.seen=1; x.ok++; if(x.l<3){x.l++; x.due=today()+STEP[x.l];} addXP(2); save(); cardNext(); };
+$("c-no").onclick=()=>{ const x=st(cCur); x.seen=1; x.bad++; x.l=Math.max(0,x.l-1); x.due=today(); save(); cardNext(); };
+$("b-cards").onclick=()=>{ cardNext(); show("cards"); };
+
+/* ---------- chat ---------- */
+$("ch-in").oninput=()=>{ $("ch-out").textContent = RULES.reduce((s,[r,t])=>s.replace(r,t),$("ch-in").value); };
+$("ch-tab").innerHTML = CHAT.map(r=>`<tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td class="muted">${esc(r[2])}</td></tr>`).join("");
+$("b-chat").onclick=()=>show("chat");
+
+/* ---------- lista ---------- */
+function drawList(){ const q=norm($("l-search").value);
+  $("l-all").innerHTML = CARDS.filter(c=>!q||norm(c.es+" "+c.kr).includes(q)).map(c=>{ const l=(S.cards[c.kr]||{}).l||0;
+    return `<div class="li"><div class="kr">${esc(c.kr)}${c.star?" *":""}</div><div class="es">${esc(c.es)}</div>
+    <div style="margin-top:4px">${[1,2,3,4,5,6].map(k=>`<span class="lvl ${l>=k?"on":""}"></span>`).join("")}<span class="small muted"> ${esc(c.t)}</span></div></div>`}).join(""); }
+$("l-search").oninput=drawList;
+$("b-list").onclick=()=>{ drawList(); show("list"); };
+
+/* ---------- progreso ---------- */
+function summary(){
+  const k=known(), seen=CARDS.filter(c=>(S.cards[c.kr]||{}).seen).length, tot=S.ok+S.bad;
+  const hard=hardCards().slice(0,8);
+  const tem = TEMAS.map(t=>{const cs=CARDS.filter(c=>c.t===t);return `${t} ${cs.filter(c=>(S.cards[c.kr]||{}).l>=3).length}/${cs.length}`}).join(", ");
+  return `📊 Progreso Português (${new Date().toLocaleDateString("es-ES")})
+Racha: ${curStreak()} días · Puntos: ${S.xp} · Lecciones: ${S.lessons}
+Frases sabidas: ${k}/${CARDS.length} · vistas: ${seen} · aciertos: ${tot?Math.round(S.ok/tot*100):0}%
+Por temas: ${tem}
+Me cuestan: ${hard.length?hard.map(c=>`"${c.kr}"`).join("; "):"nada todavía"}`;
+}
+$("b-prog").onclick=()=>{
+  $("p-topics").innerHTML = TEMAS.map(t=>{const cs=CARDS.filter(c=>c.t===t),k=cs.filter(c=>(S.cards[c.kr]||{}).l>=3).length;
+    return `<div class="tbar"><span style="width:110px">${esc(t)}</span><div class="goal"><i style="width:${k/cs.length*100}%"></i></div><span class="small muted">${k}/${cs.length}</span></div>`}).join("");
+  const h=hardCards().slice(0,8);
+  $("p-hard").innerHTML = h.length? h.map(c=>`<div class="li"><div class="kr">${esc(c.kr)}</div><div class="es">${esc(c.es)} · ❌ ${st(c).bad}</div></div>`).join("") : `<p class="muted small">Nada todavía. ¡Sigue así!</p>`;
+  drawDudas(); show("prog");
+};
+function drawDudas(){ const ds=(S.dudas||[]).filter(d=>!d.sent);
+  $("p-dudas").innerHTML = ds.length? ds.map(d=>`<div class="li"><div class="kr">${esc(d.kr)}</div>${d.mine&&!d.ok?`<div class="small" style="color:var(--bad)">Tú: ${esc(d.mine)}</div>`:""}<div class="es">❓ ${esc(d.q||"(sin texto)")}</div></div>`).join("") : `<p class="muted small">No tienes dudas pendientes. Después de comprobar un ejercicio, toca «❓ Tengo una duda».</p>`;
+  $("p-dudas-send").hidden=!ds.length; $("p-dudas-send").textContent=`Copiar ${ds.length} duda${ds.length>1?"s":""}`; }
+$("p-dudas-send").onclick=async()=>{ const ds=(S.dudas||[]).filter(d=>!d.sent); if(!ds.length) return;
+  const text="Mis dudas de portugués:\n\n"+ds.map((d,i)=>`${i+1}. Frase: ${d.kr} (${d.es})${d.mine&&!d.ok?`\n   Yo puse: ${d.mine}`:""}\n   Duda: ${d.q||"(sin texto)"}`).join("\n\n");
+  $("p-dudas-txt").hidden=false; $("p-dudas-txt").value=text; $("p-dudas-done").hidden=false;
+  const cp=navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject();
+  try{ await cp; $("p-dudas-note").hidden=false; toast("Dudas copiadas ✅"); }
+  catch(e){ $("p-dudas-txt").focus(); $("p-dudas-txt").select(); toast("Mantén pulsado el texto y dale a Copiar"); } };
+$("p-dudas-done").onclick=()=>{ (S.dudas||[]).forEach(d=>d.sent=true); save(); $("p-dudas-done").hidden=true; drawDudas(); $("p-dudas-txt").hidden=true; $("p-dudas-note").hidden=true; toast("Listo ✅"); };
+const CLAUDE_URL="https://claude.ai/code/project/chan_01VPEhF1GtLiVYVzQMU1vtLC";
+function openClaude(){ try{ const w=window.open(CLAUDE_URL,"_blank"); if(!w) setTimeout(()=>{ location.href=CLAUDE_URL; },400); }catch(e){ location.href=CLAUDE_URL; } }
+async function copy(t){ try{ await navigator.clipboard.writeText(t); toast("Copiado"); }catch(e){ prompt("Copia esto:",t); } }
+$("p-share").onclick=async()=>{ const t=summary();
+  if(navigator.share){ try{ await navigator.share({text:t}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  copy(t); };
+$("bk-btn").onclick=async()=>{ S.lastBackup=Date.now(); save(); const code="PORT1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  $("bk-code").hidden=false; $("bk-code").value=code; $("bk-btn").textContent="Listo: pégalo en Notas y toca aquí para cerrar";
+  $("bk-btn").onclick=()=>{ $("bk-banner").hidden=true; };
+  try{ await navigator.clipboard.writeText(code); toast("Código copiado ✅ Pégalo en Notas"); }catch(e){ $("bk-code").focus(); $("bk-code").select(); toast("Mantén pulsado el código y dale a Copiar"); } };
+$("p-export").onclick=async()=>{ S.lastBackup=Date.now(); save(); const code="PORT1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  $("p-code").hidden=false; $("p-code").value=code; $("p-load").hidden=true;
+  try{ await navigator.clipboard.writeText(code); toast("Código copiado ✅"); }
+  catch(e){ $("p-code").focus(); $("p-code").select(); toast("Mantén pulsado el código y dale a Copiar"); } };
+$("p-import").onclick=()=>{ $("p-code").hidden=false; $("p-code").value=""; $("p-load").hidden=false; $("p-code").focus(); };
+$("p-load").onclick=()=>{ const raw=$("p-code").value; const m=raw.replace(/\s+/g,"").match(/PORT1:([A-Za-z0-9+/=_-]+)/);
+  if(!m){ toast(raw.trim()? "Eso no es un código: tiene que empezar por PORT1:" : "Pega primero el código"); return; }
+  try{ const v=m[1].replace(/-/g,"+").replace(/_/g,"/"); const d=JSON.parse(decodeURIComponent(escape(atob(v))));
+    if(typeof d!=="object"||!d) throw 0; S=Object.assign({xp:0,days:{},cards:{},streak:0,last:null,lessons:0,ok:0,bad:0},d); save(); toast("Progreso cargado ✅"); show("home"); }
+  catch(e){ toast("El código está incompleto: cópialo otra vez entero"); } };
+
+/* ---------- offline ---------- */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").then(()=>{ $("offline-ok").textContent="✓ Lista para usar sin internet."; }).catch(()=>{});
+}
+/* ---------- conversaciones ---------- */
+S.scenes = S.scenes||{};
+const ALLYOU = SCENES.flatMap(s=>s.steps.filter(x=>x.you));
+const byKr = kr => CARDS.find(c=>norm(c.kr)===norm(kr));
+function convList(){
+  $("cv-list").innerHTML = SCENES.map(s=>{ const r=S.scenes[s.id];
+    return `<button class="tilebtn" style="width:100%;margin-bottom:10px" data-s="${s.id}"><span class="ic">${s.e}</span><b>${esc(s.title)} ${r?"⭐".repeat(r):""}</b><span>${esc(s.desc)}</span></button>`}).join("");
+  $("cv-list").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>startConv(SCENES.find(s=>s.id===b.dataset.s)));
+  show("convs");
+}
+$("b-conv").onclick=convList;
+let CV=null;
+function bubble(kind, kr, es, who, star){
+  const d=document.createElement("div"); d.className="bub "+kind;
+  d.innerHTML=(who?`<span class="who">${esc(who)}</span>`:"")+esc(kr)+(star?" *":"")+`<span class="tr" ${kind==="npc"?"hidden":""}>${esc(es)}</span>`+(kind==="npc"?`<span class="hint">toca para traducir</span>`:"");
+  if(kind==="npc") d.onclick=()=>{ d.querySelector(".tr").hidden=false; const h=d.querySelector(".hint"); if(h) h.remove(); };
+  $("cv-chat").appendChild(d); d.scrollIntoView({behavior:"smooth",block:"end"});
+}
+function startConv(s){ CV={s,i:0,miss:0}; $("cv-chat").innerHTML=""; $("cv-title").textContent=s.e+" "+s.title+" · "+s.who; show("conv"); convStep(); }
+$("cv-close").onclick=()=>{ save(); convList(); };
+function convStep(){
+  const s=CV.s; $("cv-bar").style.width=(CV.i/s.steps.length*100)+"%"; $("cv-opts").innerHTML=""; $("cv-task").textContent="";
+  if(CV.i>=s.steps.length) return convEnd();
+  const st_=s.steps[CV.i];
+  if(st_.npc){ setTimeout(()=>{ bubble("npc",st_.npc,st_.es,s.who,st_.star); CV.i++; setTimeout(convStep,550); },350); return; }
+  $("cv-task").textContent="Tú: "+st_.you;
+  const wrong = pick(ALLYOU.filter(x=>norm(x.kr)!==norm(st_.kr)),2);
+  const opts = shuffle([st_,...wrong]); let tried=false;
+  $("cv-opts").innerHTML = opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.kr)}</button>`).join("");
+  $("cv-opts").querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+    const o=opts[+btn.dataset.k], c=byKr(st_.kr);
+    if(o===st_){ beep(true); addXP(tried?2:5); if(c){ const x=st(c); x.seen=1; if(!tried){x.ok++; if(x.l<3){x.l++; x.due=today()+STEP[x.l];}} }
+      bubble("me",st_.kr,st_.es,"",st_.star); CV.i++; save(); setTimeout(convStep,300); }
+    else { beep(false); tried=true; CV.miss++; btn.classList.add("wrong","shake"); btn.disabled=true;
+      btn.innerHTML=esc(o.kr)+`<span class="tr" style="display:block;font-size:14px">No: eso es «${esc(o.es)}»</span>`;
+      if(c){ const x=st(c); x.bad++; x.seen=1; } save(); }
+  });
+}
+function convEnd(){
+  const r = CV.miss===0?3:CV.miss<=2?2:1; S.scenes[CV.s.id]=Math.max(S.scenes[CV.s.id]||0,r); addXP(15); bumpStreak(); save();
+  $("cv-task").textContent = "";
+  $("cv-opts").innerHTML = `<div class="fb ok"><b>${"⭐".repeat(r)} ${r===3?"Excelente! Sin fallos":r===2?"¡Muy bien!":"¡Conversación hecha!"}</b>+15 puntos. Toca los mensajes para repasar la traducción.</div>
+   <button class="check" id="cv-again">Otra conversación</button>`;
+  $("cv-again").onclick=convList; confetti();
+}
+
+/* ---------- traductor ---------- */
+const deacc = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const DIDX = {}; DICT.forEach(([pt,cl,cr])=>{ const k=deacc(pt); (DIDX[k]=DIDX[k]||[]).push([pt,cl,cr]); });
+const STOP = new Set(["me","te","se","la","el","lo","le","de","a","o","os","as","un","una","um","uma","y","e","en","em","no","na","que","por","para","con","com","mi","tu","su","les","los","las","del","al","do","da","es","eu"]);
+const ES2PT = {"quiero":"querer","quero":"querer","tengo":"ter","tenho":"ter","tienes":"ter","voy":"ir","vou":"ir","vas":"ir","va":"ir","vamos":"ir","puedo":"poder","posso":"poder","puedes":"poder","se":"saber","sei":"saber","estoy":"estar","estou":"estar","esta":"estar","está":"estar","soy":"ser","sou":"ser","como":"comer","hay":"haver","tem":"ter","gusta":"gostar","gosto":"gostar","necesito":"precisar","preciso":"precisar","dame":"dar","duele":"doer","doi":"doer","vengo":"vir","venho":"vir","yo":"eu","tu":"tu","el":"ele","ella":"ela","nosotros":"nos","hoy":"hoje","manana":"amanha","ayer":"ontem","agua":"agua","comer":"comer","comida":"comida","casa":"casa","hablar":"falar","trabajo":"trabalho","trabajar":"trabalhar","dolor":"dor","duele":"doer","cabeza":"cabeca","pierna":"perna","mano":"mao","pescado":"peixe","dinero":"dinheiro","mucho":"muito","poco":"pouco","bien":"bem","malo":"mau","bueno":"bom","donde":"onde","cuando":"quando","cuanto":"quanto","porque":"porque","que":"que","calor":"calor","lluvia":"chuva","llover":"chover","noche":"noite","dia":"dia","semana":"semana","hermano":"irmao","hermana":"irma","madre":"mae","padre":"pai","hijo":"filho","amigo":"amigo","ir":"ir","venir":"vir","tener":"ter","estar":"estar","ser":"ser","poder":"poder","saber":"saber","dormir":"dormir","cansado":"cansado","cansada":"cansado","comprar":"comprar","vender":"vender","caro":"caro","barato":"barato","mercado":"mercado","hospital":"hospital","medico":"medico","enfermo":"doente","fiebre":"febre","esperar":"esperar","entrenar":"treinar","gimnasio":"ginasio","rapido":"rapido","despacio":"devagar","aqui":"aqui","alli":"ali","mujer":"mulher","hombre":"homem","nino":"crianca","grande":"grande","pequeno":"pequeno","ahora":"agora","siempre":"sempre","nunca":"nunca","tambien":"tambem","gracias":"obrigado","si":"sim","no":"nao","calle":"rua","coche":"carro","pan":"pao","leche":"leite","arroz":"arroz","pollo":"frango","carne":"carne","fruta":"fruta","beber":"beber","cerveza":"cerveja","feliz":"feliz","triste":"triste","miedo":"medo","entender":"entender","aprender":"aprender","olvidar":"esquecer","llegar":"chegar","salir":"sair","entrar":"entrar","dar":"dar","decir":"dizer","ver":"ver","mirar":"olhar","oir":"ouvir","pagar":"pagar","llamar":"chamar","nombre":"nome","rojo":"vermelho","azul":"azul","blanco":"branco","negro":"preto","verde":"verde"};
+function lookup(w){
+  const k=deacc(w).replace(/[^a-z]/g,""); if(k.length<2 || STOP.has(k)) return null;
+  let r=DIDX[k] || (ES2PT[k] && DIDX[ES2PT[k]]);
+  if(!r && k.endsWith("s")) r=DIDX[k.slice(0,-1)];
+  if(!r){ const kr=DICT.filter(([pt,cl,cr])=>cr.split(/,\s*/).map(deacc).includes(k)); if(kr.length) return kr.slice(0,2).map(([pt,cl,cr])=>({w,pt,cr,rev:true})); }
+  return r ? r.slice(0,2).map(([pt,cl,cr])=>({w,pt,cr,cl})) : [{w,miss:true}];
+}
+function translate(){
+  const q=$("tr-in").value.trim(); const qn=norm(q);
+  if(!qn){ $("tr-h2").hidden=true; $("tr-w").innerHTML=""; return; }
+  const ws=q.split(/\s+/).filter(Boolean).slice(0,12); const rows=[];
+  ws.forEach(w=>{ const r=lookup(w); if(r) r.forEach(x=>rows.push(x)); });
+  $("tr-h2").hidden=!rows.length;
+  $("tr-w").innerHTML=rows.map(x=>x.miss?`<tr><td>${esc(x.w)}</td><td class="muted" colspan="2">no está en el diccionario</td></tr>`
+    :`<tr><td>${esc(x.w)}</td><td><b style="color:var(--brand)">${esc(x.rev?x.pt:x.cr)}</b></td><td class="muted small">${x.rev?"(crioulo → pt)":"pt: "+esc(x.pt)}</td></tr>`).join("");
+}
+$("tr-in").oninput=translate;
+$("tr-ask").onclick=async()=>{ const q=$("tr-in").value.trim(); if(!q){ toast("Escribe primero qué quieres decir"); return; }
+  S.asks=S.asks||[]; if(!S.asks.some(a=>a.q===q)) S.asks.unshift({q,t:Date.now()}); save(); drawAnswers();
+  const t=`¿Cómo se dice en crioulo? «${q}»`; $("tr-copy").value=t;
+  const cp=navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject(); openClaude();
+  try{ await cp; $("tr-copy").hidden=true; $("tr-note").hidden=false; toast("Copiada ✅ Pégala en el chat"); }
+  catch(e){ $("tr-copy").hidden=false; $("tr-copy").focus(); $("tr-copy").select(); toast("Mantén pulsado el texto y dale a Copiar"); } };
+function findAns(q){ return ANSWERS.find(a=>norm(a.q)===norm(q)); }
+function drawAnswers(){
+  const asks=(S.asks||[]).map(a=>({q:a.q,t:a.t,ans:findAns(a.q)}));
+  const extra=ANSWERS.filter(a=>!asks.some(x=>norm(x.q)===norm(a.q))).map(a=>({q:a.q,ans:a}));
+  const all=[...asks,...extra];
+  $("tr-ans").innerHTML = all.length? all.map(x=>`<div class="li"><div class="es">«${esc(x.q)}»</div>${x.ans
+     ?`<div class="kr" style="font-size:18px;margin-top:4px">${esc(x.ans.kr)}</div>${x.ans.note?`<div class="small muted">${esc(x.ans.note)}</div>`:""}`
+     :`<div class="small muted" style="margin-top:4px">⏳ Pendiente: pégala en el chat de Claude</div>`}</div>`).join("") : `<p class="muted small">Todavía no has preguntado nada.</p>`;
+}
+async function loadAnswers(){ try{ const r=await fetch("answers.json",{cache:"no-cache"}); if(r.ok){ ANSWERS=await r.json(); drawAnswers(); } }catch(e){} }
+$("b-tr").onclick=()=>{ show("tr"); drawAnswers(); loadAnswers(); };
+
+/* ---------- mini gramática ---------- */
+/* Mini gramática: cada ejercicio es [frase con [hueco], traducción, opciones] */
+const GR_SRC = [
+ {id:"pps", t:"Pretérito perfeito: fui, comi, falei", first:true,
+  html:`<p>Es el pasado para acciones <b>terminadas</b>: <i>ontem, no sábado, há dois anos</i>. En Portugal se usa también donde en España dices «he hecho».</p>
+  <p class="kr" style="font-size:17px">falar → falei, falaste, falou, <b>falámos</b>, falaram</p>
+  <p class="kr" style="font-size:17px">comer → comi, comeste, comeu, comemos, comeram</p>
+  <p class="kr" style="font-size:17px">abrir → abri, abriste, abriu, abrimos, abriram</p>
+  <p class="note">Ojo: <b>falámos</b> (con acento) es pasado; <b>falamos</b> es presente.</p>`,
+  items:[
+  ["Ontem [falei] com a minha filha.","Ayer hablé con mi hija.",["falei","falava","falo"]],
+  ["No sábado [comemos] bacalhau.","El sábado comimos bacalao.",["comemos","comíamos","comem"]],
+  ["Já [viste] o novo filme?","¿Ya has visto la película nueva?",["viste","vias","vês"]],
+  ["Nós [chegámos] às dez.","Llegamos a las diez.",["chegámos","chegamos","chegávamos"]],
+  ["Eles [abriram] a loja às nove.","Abrieron la tienda a las nueve.",["abriram","abriam","abrem"]],
+  ["Eu nunca [estive] no Brasil.","Nunca he estado en Brasil.",["estive","estava","estou"]],
+  ["Ela [ficou] em casa no domingo.","Ella se quedó en casa el domingo.",["ficou","ficava","fica"]],
+  ["O que [fizeste] ontem?","¿Qué hiciste ayer?",["fizeste","fazias","fazes"]],
+  ["Eu [fiquei] muito contente.","Me quedé muy contento.",["fiquei","ficei","ficou"]],
+  ["Vocês [trouxeram] o vinho?","¿Habéis traído el vino?",["trouxeram","trazeram","traziam"]]
+ ]},
+ {id:"irreg", t:"Pasados irregulares: ser/ir, ter, fazer…",
+  html:`<p>Los más usados son irregulares. <b>Ser</b> e <b>ir</b> son iguales en pasado:</p>
+  <p class="kr" style="font-size:17px">fui, foste, foi, fomos, foram</p>
+  <p class="kr" style="font-size:16px">estar → estive · ter → tive · fazer → fiz · dizer → disse · trazer → trouxe · ver → vi · vir → vim · pôr → pus · poder → pude · querer → quis · saber → soube · dar → dei</p>
+  <p class="note">Él/ella: esteve, teve, fez, disse, trouxe, viu, veio, pôs, pôde, quis, soube, deu.</p>`,
+  items:[
+  ["A festa [foi] ótima.","La fiesta fue estupenda.",["foi","era","é"]],
+  ["Eu [tive] muita sorte.","Tuve mucha suerte.",["tive","tenho","teve"]],
+  ["Ele [fez] o jantar.","Él hizo la cena.",["fez","fiz","fazeu"]],
+  ["Nós [fomos] ao Porto de comboio.","Fuimos a Oporto en tren.",["fomos","vamos","íamos"]],
+  ["Ela [disse] que vinha amanhã.","Ella dijo que venía mañana.",["disse","dizeu","dizia"]],
+  ["Eu [vim] de autocarro.","Vine en autobús.",["vim","vi","veio"]],
+  ["Onde [puseste] as chaves?","¿Dónde pusiste las llaves?",["puseste","poste","pões"]],
+  ["Não [pude] ir à aula.","No pude ir a clase.",["pude","pôde","podi"]],
+  ["Eles [estiveram] em Sintra.","Estuvieron en Sintra.",["estiveram","estavam","estaram"]],
+  ["Quando [soubeste] a notícia?","¿Cuándo supiste la noticia?",["soubeste","sabeste","sabias"]]
+ ]},
+ {id:"imperf", t:"Imperfeito: era, tinha, ia",
+  html:`<p>Para <b>costumbres</b> y <b>descripciones</b> del pasado (antes, quando era pequeno, todos os dias…).</p>
+  <p class="kr" style="font-size:17px">falar → falava, falavas, falava, falávamos, falavam</p>
+  <p class="kr" style="font-size:17px">comer → comia, comias, comia, comíamos, comiam</p>
+  <p class="note">Irregulares: <b>ser</b> era · <b>ter</b> tinha · <b>vir</b> vinha · <b>pôr</b> punha.</p>
+  <p>También sirve para pedir con educación: <i>Queria um café. Podia ajudar-me?</i></p>`,
+  items:[
+  ["Quando [era] pequeno, morava numa aldeia.","Cuando era pequeño, vivía en un pueblo.",["era","fui","sou"]],
+  ["Todos os dias [ia] a pé para a escola.","Todos los días iba andando a la escuela.",["ia","fui","vou"]],
+  ["Nós [tínhamos] um cão.","Teníamos un perro.",["tínhamos","tivemos","temos"]],
+  ["Antigamente as pessoas [escreviam] cartas.","Antes la gente escribía cartas.",["escreviam","escreveram","escrevem"]],
+  ["A minha avó [fazia] bolos ao domingo.","Mi abuela hacía pasteles los domingos.",["fazia","fez","faz"]],
+  ["[Queria] um galão, por favor.","Quería un café con leche, por favor.",["Queria","Quis","Quero"]],
+  ["No verão [brincávamos] na rua.","En verano jugábamos en la calle.",["brincávamos","brincámos","brincamos"]],
+  ["A casa [tinha] um jardim enorme.","La casa tenía un jardín enorme.",["tinha","teve","tem"]],
+  ["[Podias] fechar a janela?","¿Podrías cerrar la ventana?",["Podias","Pudeste","Podes"]]
+ ]},
+ {id:"ppsimp", t:"¿Fui o ia? Perfeito o imperfeito",
+  html:`<p><b>Imperfeito</b> = el fondo, lo que pasaba o se hacía siempre.<br><b>Perfeito</b> = lo que pasó una vez y terminó.</p>
+  <p class="kr" style="font-size:17px">Estava a dormir quando o telefone tocou.</p>
+  <p class="note">Estaba durmiendo (fondo) cuando sonó el teléfono (acción).</p>`,
+  items:[
+  ["Chovia muito quando [saí] de casa.","Llovía mucho cuando salí de casa.",["saí","saía"]],
+  ["[Estava] a ver televisão quando ela chegou.","Estaba viendo la tele cuando ella llegó.",["Estava","Estive"]],
+  ["Ontem [fui] ao médico.","Ayer fui al médico.",["fui","ia"]],
+  ["Antes [fumava] muito.","Antes fumaba mucho.",["fumava","fumei"]],
+  ["Em 2010 [mudei-me] para Valência.","En 2010 me mudé a Valencia.",["mudei-me","mudava-me"]],
+  ["Quando eu [era] jovem, jogava futebol.","Cuando era joven, jugaba al fútbol.",["era","fui"]],
+  ["De repente, [ouvimos] um barulho.","De repente, oímos un ruido.",["ouvimos","ouvíamos"]],
+  ["Aos domingos [almoçávamos] em casa dos avós.","Los domingos comíamos en casa de los abuelos.",["almoçávamos","almoçámos"]]
+ ]},
+ {id:"mqp", t:"Tinha feito: ya había…",
+  html:`<p>Para algo <b>anterior</b> a otro pasado: <b>tinha</b> + participio.</p>
+  <p class="kr" style="font-size:17px">Quando chegámos, o filme já tinha começado.</p>
+  <p class="note">tinha, tinhas, tinha, tínhamos, tinham + falado / comido / feito / visto / dito / escrito / posto / aberto.</p>`,
+  items:[
+  ["Já tinha [visto] esse ator.","Ya había visto a ese actor.",["visto","vido","vendo"]],
+  ["Quando cheguei, eles já tinham [saído].","Cuando llegué, ya habían salido.",["saído","saíram","sair"]],
+  ["Nunca tinha [comido] polvo.","Nunca había comido pulpo.",["comido","comi","comendo"]],
+  ["Ela já tinha [feito] o jantar.","Ella ya había hecho la cena.",["feito","fazido","fez"]],
+  ["Não [tinha] percebido nada.","No había entendido nada.",["tinha","tive","tenho"]],
+  ["Ele disse que tinha [escrito] uma carta.","Dijo que había escrito una carta.",["escrito","escrevido","escreveu"]],
+  ["Nós já [tínhamos] almoçado.","Nosotros ya habíamos comido.",["tínhamos","tivemos","temos"]],
+  ["Onde é que tinhas [posto] o livro?","¿Dónde habías puesto el libro?",["posto","ponido","pusto"]]
+ ]},
+ {id:"estara", t:"Estar a + infinitivo",
+  html:`<p>En Portugal, «estar haciendo» se dice <b>estar a fazer</b> (el gerundio es de Brasil).</p>
+  <p class="kr" style="font-size:17px">Estou a aprender português.</p>
+  <p class="note">Estoy aprendiendo portugués.</p>
+  <p>Otras: <b>começar a</b> (empezar a) · <b>acabar de</b> (acabar de) · <b>deixar de</b> (dejar de) · <b>voltar a</b> (volver a) · <b>ter de</b> (tener que).</p>`,
+  items:[
+  ["Estou [a] trabalhar.","Estoy trabajando.",["a","de","em"]],
+  ["O que estás a [fazer]?","¿Qué estás haciendo?",["fazer","fazendo","faz"]],
+  ["Comecei [a] estudar no ano passado.","Empecé a estudiar el año pasado.",["a","de","por"]],
+  ["Acabei [de] chegar.","Acabo de llegar.",["de","a","em"]],
+  ["Deixei [de] fumar.","Dejé de fumar.",["de","a","para"]],
+  ["Tenho [de] ir ao banco.","Tengo que ir al banco.",["de","a","em"]],
+  ["Ela está a [dormir].","Ella está durmiendo.",["dormir","dormindo","dorme"]],
+  ["Voltei [a] ver o filme.","Volví a ver la película.",["a","de","em"]]
+ ]},
+ {id:"pron", t:"Pronombres: vi-o, não o vi",
+  html:`<p>En Portugal el pronombre va <b>detrás</b> del verbo, con guion:</p>
+  <p class="kr" style="font-size:17px">Vi-o ontem. · Chamo-me Rafael. · Dei-lhe o livro.</p>
+  <p>Va <b>delante</b> después de <b>não, já, também, nunca, que, quem, onde, porque</b>…</p>
+  <p class="kr" style="font-size:17px">Não o vi. · Já me lembro. · Acho que te conheço.</p>
+  <p class="note">o/a/os/as = lo, la… · lhe/lhes = le, les · me, te, nos, vos.</p>`,
+  items:[
+  ["Ontem [vi-o] no café.","Ayer lo vi en el café.",["vi-o","o vi"]],
+  ["Não [o vi] ontem.","No lo vi ayer.",["o vi","vi-o"]],
+  ["[Chamo-me] Rafael.","Me llamo Rafael.",["Chamo-me","Me chamo"]],
+  ["Já [te disse] que sim.","Ya te dije que sí.",["te disse","disse-te"]],
+  ["[Dei-lhe] o presente.","Le di el regalo.",["Dei-lhe","Lhe dei"]],
+  ["Acho que [a conheço].","Creo que la conozco.",["a conheço","conheço-a"]],
+  ["As laranjas? [Comprei-as] no mercado.","¿Las naranjas? Las compré en el mercado.",["Comprei-as","As comprei"]],
+  ["Nunca [me esqueço] dos anos dela.","Nunca me olvido de su cumpleaños.",["me esqueço","esqueço-me"]],
+  ["[Levanto-me] às sete.","Me levanto a las siete.",["Levanto-me","Me levanto"]],
+  ["Porque é que não [lhe ligas]?","¿Por qué no le llamas?",["lhe ligas","ligas-lhe"]]
+ ]},
+ {id:"prep", t:"Preposiciones: no, na, ao, do, pelo",
+  html:`<p>En portugués la preposición se <b>junta</b> con el artículo:</p>
+  <p class="kr" style="font-size:16px">em + o = <b>no</b> · em + a = <b>na</b> · de + o = <b>do</b> · de + a = <b>da</b> · a + o = <b>ao</b> · a + a = <b>à</b> · por + o = <b>pelo</b> · em + um = <b>num</b></p>
+  <p class="note">Verbos con preposición: gostar <b>de</b>, precisar <b>de</b>, pensar <b>em</b>, ir <b>a/para</b>, ligar <b>a</b>, sonhar <b>com</b>.</p>`,
+  items:[
+  ["Moro [no] centro.","Vivo en el centro.",["no","em o","ao"]],
+  ["Vou [à] praia.","Voy a la playa.",["à","a a","na"]],
+  ["Gosto muito [de] Lisboa.","Me gusta mucho Lisboa.",["de","—","em"]],
+  ["Preciso [de] ajuda.","Necesito ayuda.",["de","—","a"]],
+  ["O livro [da] Ana.","El libro de Ana.",["da","de a","do"]],
+  ["Passámos [pelo] Porto.","Pasamos por Oporto.",["pelo","por o","no"]],
+  ["Penso muito [em] ti.","Pienso mucho en ti.",["em","de","a"]],
+  ["Vou ligar [ao] meu filho.","Voy a llamar a mi hijo.",["ao","a o","o"]],
+  ["Moramos [numa] casa pequena.","Vivimos en una casa pequeña.",["numa","em uma","na"]],
+  ["Saímos [do] cinema às onze.","Salimos del cine a las once.",["do","de o","no"]]
+ ]},
+ {id:"porpara", t:"Por o para",
+  html:`<p><b>para</b> = destino, finalidad, opinión: <i>Vou para casa. É para ti. Para mim, é caro.</i></p>
+  <p><b>por</b> = a través de, causa, precio, tiempo aproximado: <i>Passei por Évora. Obrigado por tudo. Três vezes por semana.</i></p>`,
+  items:[
+  ["Este presente é [para] ti.","Este regalo es para ti.",["para","por"]],
+  ["Obrigado [por] tudo.","Gracias por todo.",["por","para"]],
+  ["Vou ao ginásio três vezes [por] semana.","Voy al gimnasio tres veces por semana.",["por","para"]],
+  ["Amanhã vou [para] Coimbra.","Mañana voy a Coimbra.",["para","por"]],
+  ["Estudo português [para] falar com os vizinhos.","Estudio portugués para hablar con los vecinos.",["para","por"]],
+  ["O livro foi escrito [por] Saramago.","El libro fue escrito por Saramago.",["por","para"]],
+  ["[Para] mim, o melhor é o peixe.","Para mí, lo mejor es el pescado.",["Para","Por"]],
+  ["Mandas-me a fotografia [por] e-mail?","¿Me mandas la foto por correo?",["por","para"]]
+ ]},
+ {id:"imper", t:"Imperativo: compra, não compres",
+  html:`<p><b>Tu</b> (afirmativo) = como «ele» en presente: <i>fala, come, abre</i>. Irregulares: <b>faz, diz, traz, vai, vem, sê</b>.</p>
+  <p><b>Tu</b> (negativo): <i>não fales, não comas, não abras</i> (se cambia la vocal).</p>
+  <p><b>Você / o senhor</b>: <i>fale, coma, abra · faça, diga, vá, seja</i>.</p>`,
+  items:[
+  ["[Fala] mais devagar, por favor.","Habla más despacio, por favor.",["Fala","Fale","Falas"]],
+  ["Não [fales] tão alto!","¡No hables tan alto!",["fales","falas","fala"]],
+  ["[Traz] o jornal, por favor.","Trae el periódico, por favor.",["Traz","Traze","Trazes"]],
+  ["Não te [esqueças] da chave.","No te olvides de la llave.",["esqueças","esqueces","esquece"]],
+  ["Desculpe, [repita], por favor.","Perdone, repita, por favor.",["repita","repete","repetes"]],
+  ["[Vai] tu primeiro.","Ve tú primero.",["Vai","Vá","Ir"]],
+  ["Senhor, [faça] o favor de entrar.","Señor, haga el favor de entrar.",["faça","faz","fazes"]],
+  ["Não [comas] isso, está frio.","No te comas eso, está frío.",["comas","comes","come"]]
+ ]},
+ {id:"infpess", t:"Infinitivo personal: para sairmos",
+  html:`<p>Algo único del portugués: el infinitivo <b>lleva persona</b>.</p>
+  <p class="kr" style="font-size:17px">sair → sair, saíres, sair, sairmos, saírem</p>
+  <p class="kr" style="font-size:17px">É melhor sairmos cedo.</p>
+  <p class="note">Es mejor que salgamos temprano. Se usa tras <i>para, antes de, depois de, é importante, é melhor…</i></p>`,
+  items:[
+  ["É melhor [sairmos] cedo.","Es mejor que salgamos temprano.",["sairmos","sair","saímos"]],
+  ["Antes de [saíres], liga-me.","Antes de salir (tú), llámame.",["saíres","sair","sais"]],
+  ["Dou-vos o número para me [ligarem].","Os doy el número para que me llaméis.",["ligarem","ligar","ligam"]],
+  ["É importante [aprendermos] línguas.","Es importante que aprendamos idiomas.",["aprendermos","aprender","aprendemos"]],
+  ["Depois de [jantarmos], fomos passear.","Después de cenar, fuimos a pasear.",["jantarmos","jantar","jantámos"]],
+  ["Trouxe isto para [veres].","He traído esto para que lo veas.",["veres","ver","vês"]],
+  ["Ao [chegarem], liguem-me.","Al llegar, llamadme.",["chegarem","chegar","chegam"]]
+ ]},
+ {id:"passiva", t:"Voz pasiva: foi construída",
+  html:`<p><b>ser</b> + participio (que concuerda): </p>
+  <p class="kr" style="font-size:17px">A ponte foi construída em 1966.</p>
+  <p class="note">El puente fue construido en 1966. · O livro foi escrito · As cartas foram enviadas.</p>
+  <p>Forma frecuente: <b>se</b> pasiva: <i>Vende-se casa. Come-se bem aqui.</i></p>`,
+  items:[
+  ["A casa foi [construída] em 1950.","La casa fue construida en 1950.",["construída","construído","construiu"]],
+  ["As cartas foram [enviadas] ontem.","Las cartas fueron enviadas ayer.",["enviadas","enviados","enviada"]],
+  ["O livro [foi] escrito por Saramago.","El libro fue escrito por Saramago.",["foi","era","esteve"]],
+  ["Os bilhetes foram [vendidos] num dia.","Los billetes se vendieron en un día.",["vendidos","vendidas","vendido"]],
+  ["[Vende-se] casa com jardim.","Se vende casa con jardín.",["Vende-se","Se vende"]],
+  ["Aqui [come-se] muito bem.","Aquí se come muy bien.",["come-se","se come"]],
+  ["A notícia foi [dada] na televisão.","La noticia se dio en la televisión.",["dada","dado","dita"]]
+ ]},
+ {id:"serestar", t:"Ser, estar y ficar",
+  html:`<p><b>ser</b> = lo que algo es (origen, profesión, carácter). <b>estar</b> = estado o momento. <b>ficar</b> = estar situado / quedarse / quedar (ropa).</p>
+  <p class="kr" style="font-size:16px">Sou espanhol. · Estou cansado. · O hotel fica perto da praia.</p>
+  <p class="note">El tiempo: <i>está sol, está frio</i>. Y «¿dónde está?» con lugares fijos: <i>Onde é a casa de banho?</i></p>`,
+  items:[
+  ["[Sou] de Valência.","Soy de Valencia.",["Sou","Estou","Fico"]],
+  ["Hoje [estou] muito cansado.","Hoy estoy muy cansado.",["estou","sou","fico"]],
+  ["O hotel [fica] perto do mar.","El hotel está cerca del mar.",["fica","é","está"]],
+  ["Hoje [está] muito calor.","Hoy hace mucho calor.",["está","é","tem"]],
+  ["Esta camisa [fica-me] grande.","Esta camisa me queda grande.",["fica-me","é-me"]],
+  ["Onde [é] a estação?","¿Dónde está la estación?",["é","sou","são"]],
+  ["A sopa [está] fria.","La sopa está fría.",["está","é","fica"]],
+  ["Ele [é] muito simpático.","Él es muy simpático.",["é","está","fica"]]
+ ]}
+];
+
+const GR = GR_SRC;
+function gramItems(g){
+  return shuffle(g.items.map(([s,es,opts])=>{ const m=s.match(/\[([^\]]+)\]/); const ans=m[1].replace(/ /g,"\u00a0");
+    const kr=s.replace(m[0],ans), ws=kr.split(" "); const idx=ws.findIndex(w=>w.startsWith(ans)); const tail=ws[idx].slice(ans.length);
+    return {c:{kr,es,t:"Gramática"},idx,tail,ans,opts:shuffle(opts.map(o=>o.replace(/ /g,"\u00a0")))}; }));
+}
+function startTiempos(){
+  const keys=Object.keys(TIEMPOS_FORMS); const ex=[{type:"explain",g:{t:"Cambiar el tiempo",html:`<p>En crioulo el verbo <b>no cambia</b>: cambia la palabrita de delante (o el final <b>-ba</b>).</p>
+   <p class="kr" style="font-size:17px">n' bai fera · n' na bai fera · n' ta bai fera · n' ka bai fera · n' baiba fera</p>
+   <p class="note">fui · voy (ahora o luego) · suelo ir · no fui · había ido</p><p>Orden: <b>sujeto + ka + na/ta + verbo(-ba) + resto</b>.</p>`}}];
+  shuffle(TIEMPOS).slice(0,8).forEach(it=>{ const from=pick(keys,1)[0]; const to=pick(keys.filter(k=>k!==from),1)[0]; ex.push({type:"tiempo",it,from,to}); });
+  L={ex,i:0,ok:0,bad:0,xp:0,pool:CARDS,retry:[],tiempos:true}; show("lesson"); render();
+}
+function gramList(){
+  $("g-list").innerHTML = `<button class="tilebtn" style="width:100%;margin-bottom:10px;border-color:var(--brand)" id="g-tiempos"><b>⏱️ Conjugar ${(S.gram||{}).tiempos?"✅":""}</b><span>Los 25 verbos más usados, en todos los tiempos</span></button><button class="tilebtn" style="width:100%;margin-bottom:10px;border-color:var(--brand)" id="g-verbos"><b>📚 Verbos y conjugaciones</b><span>Busca cualquier verbo: fazer, ir, saber…</span></button>` + GR.map(g=>{ const n=gramItems(g).length; const done=(S.gram||{})[g.id];
+    return `<button class="tilebtn" style="width:100%;margin-bottom:10px" data-g="${g.id}"><b>${esc(g.t)} ${done?"✅":""}</b><span>${n} frases para practicar</span></button>`}).join("");
+  $("g-list").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>startGram(GR.find(g=>g.id===b.dataset.g)));
+  $("g-tiempos").onclick=()=>{ startConjMix(); L.tiempos=true; }; $("g-verbos").onclick=()=>verbList();
+  show("gram");
+}
+$("b-gram").onclick=gramList;
+function startGram(g){
+  const items=gramItems(g).slice(0,8);
+  const ex=[{type:"explain",g}, ...items.map(it=>Object.assign({type:"gram",g},it))];
+  L={ex,i:0,ok:0,bad:0,xp:0,pool:items.map(x=>x.c),retry:[],gram:g.id};
+  show("lesson"); render();
+}
+
+/* ---------- verbos (portugués de Portugal) ---------- */
+const VERBOS = [{"pt":"ser","es":["ser"]},{"pt":"estar","es":["estar"]},{"pt":"ter","es":["tener"]},{"pt":"haver","es":["haber"]},{"pt":"ir","es":["ir"]},{"pt":"vir","es":["venir"]},{"pt":"fazer","es":["hacer"]},{"pt":"dizer","es":["decir"]},{"pt":"trazer","es":["traer"]},{"pt":"ver","es":["ver"]},{"pt":"dar","es":["dar"]},{"pt":"pôr","es":["poner"]},{"pt":"poder","es":["poder"]},{"pt":"querer","es":["querer"]},{"pt":"saber","es":["saber"]},{"pt":"sair","es":["salir"]},{"pt":"cair","es":["caer"]},{"pt":"ler","es":["leer"]},{"pt":"pedir","es":["pedir"]},{"pt":"ouvir","es":["oír"]},{"pt":"dormir","es":["dormir"]},{"pt":"seguir","es":["seguir"]},{"pt":"conseguir","es":["conseguir","lograr"]},{"pt":"sentir","es":["sentir"]},{"pt":"preferir","es":["preferir"]},{"pt":"vestir","es":["vestir"]},{"pt":"servir","es":["servir"]},{"pt":"repetir","es":["repetir"]},{"pt":"subir","es":["subir"]},{"pt":"fugir","es":["huir"]},{"pt":"perder","es":["perder"]},{"pt":"valer","es":["valer"]},{"pt":"rir","es":["reír"]},{"pt":"falar","es":["hablar"]},{"pt":"comer","es":["comer"]},{"pt":"beber","es":["beber"]},{"pt":"viver","es":["vivir"]},{"pt":"morar","es":["vivir (en un sitio)"]},{"pt":"trabalhar","es":["trabajar"]},{"pt":"estudar","es":["estudiar"]},{"pt":"aprender","es":["aprender"]},{"pt":"gostar","es":["gustar"]},{"pt":"chamar","es":["llamar"]},{"pt":"chamar-se","es":["llamarse"]},{"pt":"levantar-se","es":["levantarse"]},{"pt":"deitar-se","es":["acostarse"]},{"pt":"lembrar-se","es":["acordarse"]},{"pt":"esquecer-se","es":["olvidarse"]},{"pt":"sentar-se","es":["sentarse"]},{"pt":"mudar-se","es":["mudarse"]},{"pt":"comprar","es":["comprar"]},{"pt":"pagar","es":["pagar"]},{"pt":"custar","es":["costar"]},{"pt":"vender","es":["vender"]},{"pt":"precisar","es":["necesitar"]},{"pt":"abrir","es":["abrir"]},{"pt":"fechar","es":["cerrar"]},{"pt":"escrever","es":["escribir"]},{"pt":"começar","es":["empezar"]},{"pt":"acabar","es":["acabar","terminar"]},{"pt":"chegar","es":["llegar"]},{"pt":"partir","es":["salir (un tren)","partir"]},{"pt":"voltar","es":["volver"]},{"pt":"ficar","es":["quedarse","estar situado"]},{"pt":"passar","es":["pasar"]},{"pt":"passear","es":["pasear"]},{"pt":"viajar","es":["viajar"]},{"pt":"visitar","es":["visitar"]},{"pt":"conhecer","es":["conocer"]},{"pt":"perceber","es":["entender"]},{"pt":"compreender","es":["comprender"]},{"pt":"pensar","es":["pensar"]},{"pt":"achar","es":["creer","opinar","encontrar"]},{"pt":"acreditar","es":["creer (en)"]},{"pt":"esperar","es":["esperar"]},{"pt":"ajudar","es":["ayudar"]},{"pt":"usar","es":["usar"]},{"pt":"tirar","es":["quitar","sacar"]},{"pt":"pôr-se","es":["ponerse"]},{"pt":"levar","es":["llevar"]},{"pt":"deixar","es":["dejar"]},{"pt":"encontrar","es":["encontrar"]},{"pt":"procurar","es":["buscar"]},{"pt":"mostrar","es":["enseñar","mostrar"]},{"pt":"ensinar","es":["enseñar"]},{"pt":"jogar","es":["jugar (a un juego)"]},{"pt":"brincar","es":["jugar (niños)"]},{"pt":"correr","es":["correr"]},{"pt":"andar","es":["andar"]},{"pt":"caminhar","es":["caminar"]},{"pt":"nadar","es":["nadar"]},{"pt":"cozinhar","es":["cocinar"]},{"pt":"almoçar","es":["comer (al mediodía)","almorzar"]},{"pt":"jantar","es":["cenar"]},{"pt":"tomar","es":["tomar"]},{"pt":"lavar","es":["lavar"]},{"pt":"limpar","es":["limpiar"]},{"pt":"arrumar","es":["ordenar","recoger"]},{"pt":"ligar","es":["llamar (por teléfono)","encender"]},{"pt":"desligar","es":["colgar","apagar"]},{"pt":"enviar","es":["enviar"]},{"pt":"mandar","es":["mandar"]},{"pt":"receber","es":["recibir"]},{"pt":"responder","es":["responder"]},{"pt":"perguntar","es":["preguntar"]},{"pt":"explicar","es":["explicar"]},{"pt":"contar","es":["contar"]},{"pt":"escutar","es":["escuchar"]},{"pt":"olhar","es":["mirar"]},{"pt":"assistir","es":["asistir","ver (un programa)"]},{"pt":"mudar","es":["cambiar"]},{"pt":"decidir","es":["decidir"]},{"pt":"escolher","es":["elegir"]},{"pt":"morrer","es":["morir"]},{"pt":"nascer","es":["nacer"]},{"pt":"crescer","es":["crecer"]},{"pt":"casar","es":["casarse"]},{"pt":"convidar","es":["invitar"]},{"pt":"combinar","es":["quedar","combinar"]},{"pt":"gastar","es":["gastar"]},{"pt":"ganhar","es":["ganar"]},{"pt":"poupar","es":["ahorrar"]},{"pt":"alugar","es":["alquilar"]},{"pt":"guardar","es":["guardar"]},{"pt":"apanhar","es":["coger"]},{"pt":"conduzir","es":["conducir"]},{"pt":"estacionar","es":["aparcar"]},{"pt":"descansar","es":["descansar"]},{"pt":"acordar","es":["despertarse"]},{"pt":"sonhar","es":["soñar"]},{"pt":"chover","es":["llover"]},{"pt":"doer","es":["doler"]},{"pt":"cantar","es":["cantar"]},{"pt":"dançar","es":["bailar"]},{"pt":"tocar","es":["tocar","sonar"]},{"pt":"emigrar","es":["emigrar"]},{"pt":"construir","es":["construir"]},{"pt":"incluir","es":["incluir"]},{"pt":"destruir","es":["destruir"]},{"pt":"proteger","es":["proteger"]},{"pt":"reciclar","es":["reciclar"]},{"pt":"concordar","es":["estar de acuerdo"]},{"pt":"discordar","es":["no estar de acuerdo"]},{"pt":"participar","es":["participar"]},{"pt":"preocupar-se","es":["preocuparse"]},{"pt":"divertir-se","es":["divertirse"]},{"pt":"sentir-se","es":["sentirse"]},{"pt":"apetecer","es":["apetecer"]},{"pt":"parecer","es":["parecer"]},{"pt":"oferecer","es":["regalar","ofrecer"]},{"pt":"agradecer","es":["agradecer"]},{"pt":"desculpar","es":["disculpar","perdonar"]},{"pt":"entrar","es":["entrar"]},{"pt":"descer","es":["bajar"]},{"pt":"atravessar","es":["cruzar"]},{"pt":"virar","es":["girar"]}];
+const VPRON = [["eu","yo"],["tu","tú"],["ele / ela / você","él / ella / usted"],["nós","nosotros"],["eles / elas / vocês","ellos / ustedes"]];
+const VCL = ["me","te","se","nos","se"];
+// irregulares: pres, pps, imp (si cambia), part, fut (raíz), sub (si no sale del presente), tu (imperativo)
+const IRR = {
+ "ser":{pres:"sou és é somos são",pps:"fui foste foi fomos foram",imp:"era eras era éramos eram",part:"sido",sub:"seja sejas seja sejamos sejam",tu:"sê"},
+ "estar":{pres:"estou estás está estamos estão",pps:"estive estiveste esteve estivemos estiveram",part:"estado",sub:"esteja estejas esteja estejamos estejam",tu:"está"},
+ "ter":{pres:"tenho tens tem temos têm",pps:"tive tiveste teve tivemos tiveram",imp:"tinha tinhas tinha tínhamos tinham",part:"tido",tu:"tem"},
+ "haver":{pres:"hei hás há havemos hão",pps:"houve houveste houve houvemos houveram",part:"havido",sub:"haja hajas haja hajamos hajam"},
+ "ir":{pres:"vou vais vai vamos vão",pps:"fui foste foi fomos foram",part:"ido",sub:"vá vás vá vamos vão",tu:"vai"},
+ "vir":{pres:"venho vens vem vimos vêm",pps:"vim vieste veio viemos vieram",imp:"vinha vinhas vinha vínhamos vinham",part:"vindo",tu:"vem"},
+ "fazer":{pres:"faço fazes faz fazemos fazem",pps:"fiz fizeste fez fizemos fizeram",part:"feito",fut:"far",tu:"faz"},
+ "dizer":{pres:"digo dizes diz dizemos dizem",pps:"disse disseste disse dissemos disseram",part:"dito",fut:"dir",tu:"diz"},
+ "trazer":{pres:"trago trazes traz trazemos trazem",pps:"trouxe trouxeste trouxe trouxemos trouxeram",part:"trazido",fut:"trar",tu:"traz"},
+ "ver":{pres:"vejo vês vê vemos veem",pps:"vi viste viu vimos viram",part:"visto",tu:"vê"},
+ "dar":{pres:"dou dás dá damos dão",pps:"dei deste deu demos deram",part:"dado",sub:"dê dês dê demos deem",tu:"dá"},
+ "pôr":{pres:"ponho pões põe pomos põem",pps:"pus puseste pôs pusemos puseram",imp:"punha punhas punha púnhamos punham",part:"posto",fut:"por",tu:"põe",inf:"pôr pores pôr pormos porem"},
+ "poder":{pres:"posso podes pode podemos podem",pps:"pude pudeste pôde pudemos puderam"},
+ "querer":{pres:"quero queres quer queremos querem",pps:"quis quiseste quis quisemos quiseram",sub:"queira queiras queira queiramos queiram"},
+ "saber":{pres:"sei sabes sabe sabemos sabem",pps:"soube soubeste soube soubemos souberam",sub:"saiba saibas saiba saibamos saibam"},
+ "sair":{pres:"saio sais sai saímos saem",pps:"saí saíste saiu saímos saíram",imp:"saía saías saía saíamos saíam",part:"saído",inf:"sair saíres sair sairmos saírem"},
+ "cair":{pres:"caio cais cai caímos caem",pps:"caí caíste caiu caímos caíram",imp:"caía caías caía caíamos caíam",part:"caído",inf:"cair caíres cair cairmos caírem"},
+ "ler":{pres:"leio lês lê lemos leem",pps:"li leste leu lemos leram",tu:"lê"},
+ "rir":{pres:"rio ris ri rimos riem",pps:"ri riste riu rimos riram",tu:"ri"},
+ "pedir":{pres:"peço pedes pede pedimos pedem"},
+ "ouvir":{pres:"ouço ouves ouve ouvimos ouvem"},
+ "dormir":{pres:"durmo dormes dorme dormimos dormem"},
+ "seguir":{pres:"sigo segues segue seguimos seguem"},
+ "conseguir":{pres:"consigo consegues consegue conseguimos conseguem"},
+ "sentir":{pres:"sinto sentes sente sentimos sentem"},
+ "divertir":{pres:"divirto divertes diverte divertimos divertem"},
+ "preferir":{pres:"prefiro preferes prefere preferimos preferem"},
+ "vestir":{pres:"visto vestes veste vestimos vestem"},
+ "servir":{pres:"sirvo serves serve servimos servem"},
+ "repetir":{pres:"repito repetes repete repetimos repetem"},
+ "subir":{pres:"subo sobes sobe subimos sobem"},
+ "fugir":{pres:"fujo foges foge fugimos fogem"},
+ "perder":{pres:"perco perdes perde perdemos perdem"},
+ "valer":{pres:"valho vales vale valemos valem"},
+ "conduzir":{pres:"conduzo conduzes conduz conduzimos conduzem",tu:"conduz"},
+ "construir":{pres:"construo constróis constrói construímos constroem"},
+ "destruir":{pres:"destruo destróis destrói destruímos destroem"},
+ "doer":{pres:"doo dóis dói doemos doem",pps:"doí doeste doeu doemos doeram",imp:"doía doías doía doíamos doíam",part:"doído"},
+ "abrir":{part:"aberto"},"escrever":{part:"escrito"},"pagar":{part:"pago"},"ganhar":{part:"ganho"},"gastar":{part:"gasto"},"cobrir":{part:"coberto"}
+};
+const sp = s => s.split(" ");
+function vBase(pt){ const m=pt.match(/^(.*?)(-se)?$/); return {inf:m[1], refl:!!m[2]}; }
+function vConj(pt){
+  const {inf,refl}=vBase(pt), X=IRR[inf]||{}, end=inf==="pôr"?"er":inf.slice(-2), r=inf==="pôr"?"p":inf.slice(0,-2);
+  const vow=/[aeiou]$/.test(r) && end!=="ar";
+  const soft = s => s.replace(/c$/,"qu").replace(/g$/,"gu").replace(/ç$/,"c");
+  let pres, pps, imp, part, sub;
+  if(X.pres) pres=sp(X.pres);
+  else if(end==="ar"){ const ea=/e$/.test(r)&&inf.endsWith("ear"); const s=ea?r+"i":r; pres=[s+"o",s+"as",s+"a",r+"amos",s+"am"]; }
+  else if(end==="er"){ const e1=r.replace(/c$/,"ç").replace(/g$/,"j"); pres=[e1+"o",r+"es",r+"e",r+"emos",r+"em"]; }
+  else if(vow){ pres=[r+"o",r+"is",r+"i",r+"ímos",r+"em"]; }
+  else { const e1=r.replace(/g$/,"j"); pres=[e1+"o",r+"es",r+"e",r+"imos",r+"em"]; }
+  if(X.pps) pps=sp(X.pps);
+  else if(end==="ar") pps=[soft(r)+"ei",r+"aste",r+"ou",r+"ámos",r+"aram"];
+  else if(end==="er") pps=[r+"i",r+"este",r+"eu",r+"emos",r+"eram"];
+  else if(vow) pps=[r+"í",r+"íste",r+"iu",r+"ímos",r+"íram"];
+  else pps=[r+"i",r+"iste",r+"iu",r+"imos",r+"iram"];
+  if(X.imp) imp=sp(X.imp);
+  else if(end==="ar") imp=[r+"ava",r+"avas",r+"ava",r+"ávamos",r+"avam"];
+  else { const i=vow?"í":"i"; imp=[r+i+"a",r+i+"as",r+i+"a",r+"íamos",r+i+"am"]; }
+  part = X.part || (end==="ar"? r+"ado" : vow? r+"ído" : r+"ido");
+  const fr = X.fut || inf.replace("ô","o");
+  const fut=["ei","ás","á","emos","ão"].map(x=>fr+x), cond=["ia","ias","ia","íamos","iam"].map(x=>fr+x);
+  if(X.sub) sub=sp(X.sub);
+  else { const st0=pres[0].replace(/o$/,""); const st = end==="ar"? (inf.endsWith("ear")? st0 : soft(st0)) : st0;
+    const v = end==="ar"?"e":"a"; sub=[st+v,st+v+"s",st+v,(inf.endsWith("ear")?r:st)+v+"mos",st+v+"m"]; }
+  const infp = X.inf? sp(X.inf) : [inf,inf+"es",inf,inf+"mos",inf+"em"];
+  const tu = X.tu || pres[2];
+  const tinha = ["tinha","tinhas","tinha","tínhamos","tinham"].map(x=>x+" "+part);
+  let T = {pres,pps,imp,fut,cond,tinha,infp};
+  let ip = {tu, nao:"não "+sub[1], voce:sub[2], vos:sub[4], nos:sub[3]};
+  if(refl){
+    const encl=(f,i)=>{ const c=VCL[i]; if(i===3) return f.replace(/s$/,"")+"-"+c; return f+"-"+c; };
+    const mes=(f,i)=>{ const p=f.slice(fr.length); return fr+"-"+VCL[i]+"-"+p; };
+    T = {pres:pres.map(encl), pps:pps.map(encl), imp:imp.map(encl), fut:fut.map(mes), cond:cond.map(mes),
+         tinha:["tinha","tinhas","tinha","tínhamos","tinham"].map((x,i)=>(i===3?x.replace(/s$/,""):x)+"-"+VCL[i]+" "+part), infp:infp.map(encl)};
+    ip = {tu:tu+"-te", nao:"não te "+sub[1], voce:sub[2]+"-se", vos:sub[4]+"-se", nos:sub[3].replace(/s$/,"")+"-nos"};
+  }
+  return {inf, refl, T, ip, part};
+}
+const VTENSES = [
+ {k:"pres", lab:"Presente", es:"hablo, como…"},
+ {k:"pps",  lab:"Pretérito perfeito", es:"hablé / he hablado"},
+ {k:"imp",  lab:"Pretérito imperfeito", es:"hablaba"},
+ {k:"tinha",lab:"Mais-que-perfeito (tinha + particípio)", es:"había hablado"},
+ {k:"fut",  lab:"Futuro", es:"hablaré (en la calle: vou falar)"},
+ {k:"cond", lab:"Condicional", es:"hablaría (en la calle: falava)"},
+ {k:"infp", lab:"Infinitivo pessoal", es:"para que yo hable…"}
+];
+const vnorm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\- ]/g," ").replace(/\s+/g," ").trim();
+function vForms(v){ const c=vConj(v.pt); const set=new Set(); Object.values(c.T).forEach(a=>a.forEach(f=>set.add(f.toLowerCase())));
+  Object.values(c.ip).forEach(f=>set.add(f.replace(/^não (te )?/,"").toLowerCase())); set.add(c.inf); set.add(c.part); return set; }
+function vExamples(v){ const fs=vForms(v);
+  return CARDS.filter(c=>words(c.kr).some(w=>{ const x=w.toLowerCase(); return fs.has(x) || fs.has(x.split("-")[0]); })); }
+let VFREQ=null;
+function verbFreq(){ if(VFREQ) return VFREQ;
+  VFREQ = VERBOS.map(v=>({v,n:vExamples(v).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,60); return VFREQ; }
+function verbRow(v,n){ return `<button class="li" style="width:100%;text-align:left;background:var(--card);border:0;font:inherit" data-v="${VERBOS.indexOf(v)}"><div class="kr">${esc(v.pt)}</div><div class="es">${esc(v.es.join(", "))}</div>${n?`<div class="small muted">${n} frase${n>1?"s":""} de la app</div>`:""}</button>`; }
+function verbSearch(q){
+  const k=vnorm(q); if(!k) return null;
+  const sc=v=>{ const es=v.es.map(vnorm), pt=vnorm(v.pt);
+    if(pt===k||es[0]===k) return 0; if(es.includes(k)) return 0.5; if(pt.startsWith(k)) return 1; if(es.some(e=>e.startsWith(k))) return 2;
+    if(k.length>=3 && vForms(v).has(q.toLowerCase().trim())) return 2.5;
+    if(k.length>=3 && es.some(e=>e.includes(k))) return 4; return 9; };
+  return VERBOS.map(v=>({v,s:sc(v)})).filter(x=>x.s<9).sort((a,b)=>a.s-b.s||a.v.pt.length-b.v.pt.length).slice(0,30);
+}
+function drawVerbList(){
+  const q=$("v-q").value; const r=verbSearch(q);
+  if(!r){ $("v-h").textContent="Los verbos que salen en tus frases"; $("v-list").innerHTML=verbFreq().map(x=>verbRow(x.v,x.n)).join(""); }
+  else { $("v-h").textContent=r.length?"Resultados":"No lo encuentro"; $("v-list").innerHTML=r.map(x=>verbRow(x.v)).join("")||`<p class="muted small">Prueba con otra palabra en infinitivo («comer», «ir»…) o en portugués («fazer», «fui»…).</p>`; }
+  $("v-list").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>verbDetail(VERBOS[+b.dataset.v]));
+}
+function verbList(){ show("verb"); drawVerbList(); }
+$("v-q").oninput=drawVerbList;
+$("v-q").onkeydown=e=>{ if(e.key==="Enter"){ const r=verbSearch($("v-q").value); if(r&&r.length){ $("v-q").blur(); verbDetail(r[0].v); } } };
+$("v-back").onclick=gramList; $("vd-back").onclick=()=>{ show("verb"); drawVerbList(); };
+let VCUR=null;
+function verbDetail(v){ VCUR=v; show("vdet"); drawVerbDetail(); }
+function drawVerbDetail(){
+  const v=VCUR, c=vConj(v.pt), ex=vExamples(v).slice(0,6), irr=!!IRR[c.inf] && !(Object.keys(IRR[c.inf]).length===1 && IRR[c.inf].part);
+  let body=`<div class="kind">📚 Verbo${irr?" · irregular":""}</div><h2 style="margin:4px 0 2px" class="kr">${esc(v.pt)}</h2><div class="small muted">${esc(v.es.join(", "))}</div>`;
+  body+=`<div class="fc" style="margin:12px 0;text-align:left"><div class="small muted">Participio</div><div class="kr" style="font-size:22px">${esc(c.part)}</div>${c.refl?`<div class="note">Verbo con pronombre: en Portugal va <b>detrás</b> (${esc(c.T.pres[0])}), salvo con <i>não, já, nunca, que…</i>: <i>não ${esc(VCL[0]+" "+c.T.pres[0].split("-")[0])}</i>.</div>`:""}</div>`;
+  body+=`<button class="big" id="vd-prac" style="margin:4px 0 14px">🎯 Practicar este verbo</button>`;
+  body+=VTENSES.map((t,ti)=>`<details class="fc" style="text-align:left;padding:10px 14px;margin-bottom:8px" ${ti<3?"open":""}><summary style="font-weight:650">${esc(t.lab)} <span class="small muted" style="font-weight:500">· ${esc(t.es)}</span></summary>
+     <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px">${VPRON.map(([p],i)=>`<span class="small muted">${p}</span><span class="kr" style="font-size:17px">${esc(c.T[t.k][i])}</span>`).join("")}</div></details>`).join("");
+  body+=`<details class="fc" style="text-align:left;padding:10px 14px;margin-bottom:8px"><summary style="font-weight:650">Imperativo <span class="small muted" style="font-weight:500">· órdenes</span></summary>
+     <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px">
+     <span class="small muted">tu</span><span class="kr">${esc(c.ip.tu)}!</span>
+     <span class="small muted">tu (no)</span><span class="kr">${esc(c.ip.nao)}!</span>
+     <span class="small muted">você / o senhor</span><span class="kr">${esc(c.ip.voce)}!</span>
+     <span class="small muted">nós</span><span class="kr">${esc(c.ip.nos)}!</span>
+     <span class="small muted">vocês</span><span class="kr">${esc(c.ip.vos)}!</span></div></details>`;
+  body+=`<p class="note">Formas de Portugal (tu, você, vocês; sin «vós»). Están generadas con las reglas de conjugación y una tabla de irregulares.</p>`;
+  if(ex.length) body+=`<h3>En tus frases</h3><div class="list">${ex.map(c=>`<div class="li"><div class="kr">${esc(c.kr)}</div><div class="es">${esc(c.es)}</div></div>`).join("")}</div>`;
+  $("vd-body").innerHTML=body; window.scrollTo(0,0);
+  $("vd-prac").onclick=()=>startVerbPractice([v]);
+}
+function conjEx(v){
+  const c=vConj(v.pt), tk=pick(["pres","pps","pps","imp","imp","fut","tinha"],1)[0], i=Math.floor(Math.random()*5), t=VTENSES.find(x=>x.k===tk);
+  const ans=c.T[tk][i]; const pool=new Set();
+  c.T[tk].forEach(f=>pool.add(f)); ["pres","pps","imp"].forEach(k=>pool.add(c.T[k][i]));
+  pool.delete(ans); const opts=shuffle([ans,...pick([...pool],3)]);
+  return {type:"conj", v, t, i, ans, opts, c:{kr:ans, es:`${VPRON[i][1]} · ${v.es[0]} · ${t.lab}`, t:"Verbos"}};
+}
+function startVerbPractice(vs){
+  const ex=[]; for(let k=0;k<8;k++) ex.push(conjEx(pick(vs,1)[0]));
+  L={ex,i:0,ok:0,bad:0,xp:0,pool:CARDS,retry:[],verbs:vs}; show("lesson"); render();
+}
+function startConjMix(){ const top=["ser","estar","ter","ir","fazer","dizer","poder","querer","ver","vir","dar","saber","falar","comer","viver","trabalhar","gostar","ficar","chegar","sair","ler","trazer","pôr","pedir","ouvir"];
+  startVerbPractice(VERBOS.filter(v=>top.includes(v.pt))); }
+
+show("home"); cloudLabel(); cloudPull();
+</script>
+</body>
+</html>
